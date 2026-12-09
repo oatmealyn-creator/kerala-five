@@ -221,6 +221,8 @@ export default function RouteScrubber({ fiveDay, sevenDay }: Props) {
                   <motion.circle
                     cx={pin.x}
                     cy={pin.y}
+                    r={selected ? 6 : 4}
+                    initial={false}
                     animate={{ r: selected ? 6 : 4 }}
                     transition={{ type: "spring", stiffness: 360, damping: 24 }}
                     fill={selected ? "var(--accent)" : "currentColor"}
