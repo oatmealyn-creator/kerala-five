@@ -8,28 +8,28 @@
 @import "@fontsource/geist-mono/500.css";
 
 :root {
-  /* Strict 3-color Kerala palette: Backwater Emerald, Kasavu Ivory, Temple Gold */
-  --c-emerald: #0b281e;
-  --c-kasavu: #f4efe3;
-  --c-gold: #d99b26;
+  /* Strict 3-color Kerala palette: Deep Rainforest, Kasavu Ivory, Burnished Gold */
+  --c-emerald: #071e16;
+  --c-kasavu: #f6f1e6;
+  --c-gold: #e5a93b;
 
   --bg: var(--c-emerald);
   --fg: var(--c-kasavu);
   --accent: var(--c-gold);
 
-  --fg-80: color-mix(in srgb, var(--fg) 82%, transparent);
+  --fg-80: color-mix(in srgb, var(--fg) 84%, transparent);
   --fg-55: color-mix(in srgb, var(--fg) 56%, transparent);
-  --fg-25: color-mix(in srgb, var(--fg) 24%, transparent);
-  --fg-14: color-mix(in srgb, var(--fg) 13%, transparent);
-  --fg-06: color-mix(in srgb, var(--fg) 6%, transparent);
-  --glass: color-mix(in srgb, var(--bg) 78%, transparent);
-  --glass-card: color-mix(in srgb, var(--fg) 5%, var(--bg) 82%);
+  --fg-25: color-mix(in srgb, var(--fg) 22%, transparent);
+  --fg-12: color-mix(in srgb, var(--fg) 12%, transparent);
+  --fg-05: color-mix(in srgb, var(--fg) 5%, transparent);
+  --glass: color-mix(in srgb, var(--bg) 76%, transparent);
+  --glass-card: color-mix(in srgb, var(--fg) 4%, var(--bg) 84%);
   --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
 
   --font-serif: "Newsreader", Georgia, serif;
   --font-sans: "Geist", system-ui, -apple-system, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, monospace;
-  --ease-craft: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-liquid: cubic-bezier(0.16, 1, 0.3, 1);
 
   color-scheme: dark;
 }
@@ -51,7 +51,7 @@ html {
   background: var(--bg);
   color: var(--fg);
   -webkit-text-size-adjust: 100%;
-  transition: background-color 0.45s var(--ease-craft), color 0.45s var(--ease-craft);
+  transition: background-color 0.45s var(--ease-liquid), color 0.45s var(--ease-liquid);
 }
 
 body {
@@ -89,7 +89,7 @@ a {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   text-decoration: none;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
 .skip-link:focus {
@@ -98,7 +98,7 @@ a {
 
 .frame {
   width: 100%;
-  max-width: 82rem;
+  max-width: 80rem;
   margin-inline: auto;
   padding-inline: clamp(1.25rem, 4vw, 3.25rem);
 }
@@ -124,24 +124,48 @@ a {
 
 .glass-panel {
   background: var(--glass-card);
-  backdrop-filter: blur(22px) saturate(1.18);
-  -webkit-backdrop-filter: blur(22px) saturate(1.18);
-  border: 1px solid var(--fg-14);
-  border-radius: 10px;
+  backdrop-filter: blur(24px) saturate(1.2);
+  -webkit-backdrop-filter: blur(24px) saturate(1.2);
+  border: 1px solid var(--fg-12);
+  border-radius: 14px;
   box-shadow:
-    inset 0 1px 0 var(--fg-06),
-    0 24px 48px -28px rgba(0, 0, 0, 0.45);
+    inset 0 1px 0 var(--fg-05),
+    0 24px 54px -26px rgba(0, 0, 0, 0.52);
 }
 
-/* Polarity flip band using strictly the same 3 colors */
+/* Cursor-reactive gold specular sheen for interactive glass surfaces */
+.spotlight-surface {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--accent) 14%, transparent),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-liquid);
+}
+
+.spotlight-surface:hover::before {
+  opacity: 1;
+}
+
+/* Polarity flip band */
 .band-contrast {
   --bg: var(--c-kasavu);
   --fg: var(--c-emerald);
-  --fg-80: color-mix(in srgb, var(--fg) 82%, transparent);
+  --fg-80: color-mix(in srgb, var(--fg) 84%, transparent);
   --fg-55: color-mix(in srgb, var(--fg) 56%, transparent);
-  --fg-25: color-mix(in srgb, var(--fg) 24%, transparent);
-  --fg-14: color-mix(in srgb, var(--fg) 13%, transparent);
-  --fg-06: color-mix(in srgb, var(--fg) 6%, transparent);
+  --fg-25: color-mix(in srgb, var(--fg) 22%, transparent);
+  --fg-12: color-mix(in srgb, var(--fg) 12%, transparent);
+  --fg-05: color-mix(in srgb, var(--fg) 5%, transparent);
   --glass: color-mix(in srgb, var(--bg) 82%, transparent);
   --glass-card: color-mix(in srgb, var(--fg) 3%, var(--bg) 88%);
   background: var(--bg);
@@ -151,13 +175,13 @@ a {
 html[data-theme="kasavu"] .band-contrast {
   --bg: var(--c-emerald);
   --fg: var(--c-kasavu);
-  --fg-80: color-mix(in srgb, var(--fg) 82%, transparent);
+  --fg-80: color-mix(in srgb, var(--fg) 84%, transparent);
   --fg-55: color-mix(in srgb, var(--fg) 56%, transparent);
-  --fg-25: color-mix(in srgb, var(--fg) 24%, transparent);
-  --fg-14: color-mix(in srgb, var(--fg) 13%, transparent);
-  --fg-06: color-mix(in srgb, var(--fg) 6%, transparent);
+  --fg-25: color-mix(in srgb, var(--fg) 22%, transparent);
+  --fg-12: color-mix(in srgb, var(--fg) 12%, transparent);
+  --fg-05: color-mix(in srgb, var(--fg) 5%, transparent);
   --glass: color-mix(in srgb, var(--bg) 82%, transparent);
-  --glass-card: color-mix(in srgb, var(--fg) 5%, var(--bg) 82%);
+  --glass-card: color-mix(in srgb, var(--fg) 4%, var(--bg) 84%);
 }
 
 @media (prefers-reduced-motion: reduce) {
