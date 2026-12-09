@@ -1,0 +1,172 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PrivacyLedger from "../components/PrivacyLedger";
+---
+
+<BaseLayout
+  title="Privacy Policy & Cookie Ledger — Malabar Atlas"
+  description="Clear privacy disclosures, first-party cookie ledger, and interactive consent controls for Malabar Atlas."
+  currentPath="/privacy"
+>
+  <section class="frame pv-hero">
+    <span class="mono accent">PRIVACY & COOKIE DISCLOSURES</span>
+    <h1 class="serif pv-title">Privacy Policy <em>& Cookie Ledger</em></h1>
+    <p class="pv-lead">
+      Malabar Atlas is an independent editorial travel guide. We collect only minimal first-party
+      cookies that you explicitly approve, run zero third-party ad trackers, and never sell visitor
+      data.
+    </p>
+    <span class="mono">Last updated: December 9, 2026</span>
+  </section>
+
+  <section class="band-contrast pv-body">
+    <div class="frame pv-wrap">
+      <PrivacyLedger client:load />
+
+      <div class="pv-sections">
+        <article class="pv-block">
+          <span class="mono accent">01 · COOKIES WE COLLECT</span>
+          <h2 class="serif">First-Party Cookies Only</h2>
+          <p>
+            Depending on the choices you make in the cookie banner, this site may store up to four
+            small first-party cookies directly in your browser:
+          </p>
+          <ul class="spec-ul">
+            <li>
+              <strong><code>malabar_consent</code> (Essential · 180 days):</strong> Records whether
+              you accepted or declined optional cookie categories so the banner stays out of your
+              way.
+            </li>
+            <li>
+              <strong><code>malabar_theme</code> (Preference · 180 days):</strong> Remembers your
+              selected Dusk or Parchment visual polarity across visits.
+            </li>
+            <li>
+              <strong><code>malabar_last_stop</code> (Preference · 30 days):</strong> Stores the
+              most recent Kerala destination you opened in the index.
+            </li>
+            <li>
+              <strong><code>malabar_visits</code> (Local Telemetry · 90 days):</strong> Increments a
+              local first-party visit counter inside your own browser; no personal profile is built
+              or transmitted to ad networks.
+            </li>
+          </ul>
+        </article>
+
+        <article class="pv-block">
+          <span class="mono accent">02 · EDGE INFRASTRUCTURE</span>
+          <h2 class="serif">Server & Network Logs</h2>
+          <p>
+            Static pages are served through Cloudflare's global edge network. Standard HTTP request
+            metadata (such as IP-level DDoS protection headers and response status codes) may be
+            processed transiently by Cloudflare solely to keep the site fast and secure.
+          </p>
+        </article>
+
+        <article class="pv-block">
+          <span class="mono accent">03 · YOUR RIGHTS & CONTROL</span>
+          <h2 class="serif">Withdraw or Clear Anytime</h2>
+          <p>
+            You can change your cookie preferences or wipe every stored cookie instantly using the
+            <strong>Live Cookie Inspector</strong> above, the <strong>Cookie Settings</strong>{" "}
+            button in the footer, or your browser's site-data settings. External links (such as
+            Kerala Tourism) are governed by their own privacy policies.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style is:global>
+  .pv-hero {
+    padding-block: clamp(3rem, 6vw, 5rem);
+  }
+  .pv-title {
+    margin: 0.65rem 0 1rem;
+    font-size: clamp(2.5rem, 5.5vw, 4.4rem);
+    line-height: 0.98;
+  }
+  .pv-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .pv-lead {
+    margin: 0 0 1.25rem;
+    max-width: 46rem;
+    color: var(--fg-80);
+    font-size: 1.05rem;
+  }
+  .pv-body {
+    padding-block: clamp(3rem, 6vw, 5rem);
+    border-top: 1px solid var(--fg-14);
+  }
+  .pv-wrap {
+    max-width: 60rem;
+  }
+  .ledger-box {
+    padding: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+  .ledger-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    padding-bottom: 1.1rem;
+    border-bottom: 1px solid var(--fg-14);
+  }
+  .ledger-title {
+    margin: 0.25rem 0 0;
+    font-size: 1.7rem;
+  }
+  .ledger-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .ledger-status {
+    padding-block: 0.9rem;
+  }
+  .ledger-empty {
+    margin: 0.25rem 0 0;
+    font-size: 0.92rem;
+    color: var(--fg-55);
+  }
+  .cookie-table {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--fg-14);
+  }
+  .cookie-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-block: 0.65rem;
+    border-bottom: 1px solid var(--fg-14);
+  }
+  .cookie-val {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--fg-80);
+    word-break: break-all;
+  }
+  .pv-sections {
+    display: flex;
+    flex-direction: column;
+  }
+  .pv-block {
+    padding-block: 2rem;
+    border-top: 1px solid var(--fg-14);
+  }
+  .pv-block h2 {
+    margin: 0.4rem 0 0.85rem;
+    font-size: 1.8rem;
+  }
+  .pv-block p {
+    margin: 0 0 0.9rem;
+    color: var(--fg-80);
+  }
+</style>

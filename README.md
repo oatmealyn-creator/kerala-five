@@ -1,18 +1,13 @@
-# kerala.05 — Top 5 Must-Visit Tourist Spots in Kerala
+# Malabar Atlas — Kerala Field Guide
 
-An ultra-clean editorial travel guide built with **Astro + React + Motion** (`motion/react`), styled with a strict 3-color palette (`#ece5d3` paper, `#15110b` ink, `#d8341a` vermillion) and translucent glass surfaces.
+An editorial travel guide to Kerala's five essential destinations (**Munnar**, **Alleppey**, **Fort Kochi**, **Wayanad**, and **Varkala**), built with **Astro + React Motion**, a procedural Kerala backwaters & Western Ghats line-art `<canvas>`, Dusk / Parchment polarity toggle, strict 3-color palette (`#11110f`, `#f2eee5`, `#28a675`), and interactive first-party cookie controls.
 
-## Stack
+## Live URL
 
-- **Astro 5** (static prerendered HTML for speed & SEO)
-- **React 19 + Motion** (`client:load` / `client:visible` islands for smooth spring filters & route toggles)
-- **Local Fontsource Typography**: Instrument Serif, Bricolage Grotesque, Geist, Geist Mono
-- **Deployment**: Cloudflare Workers Static Assets (`https://kerala-five.oatmealyn.workers.dev`)
+- **Production:** https://malabar-atlas.pages.dev
 
-## Scripts
+## Routes
 
-```bash
-npm run dev      # local dev server
-npm run build    # build static output to ./dist
-npm run preview  # preview built output
-```
+- `/` — Hero canvas, interactive `Index / Cards` hover-preview directory, full H2/H3 specs, and 5-day / 7-day circuit switcher
+- `/itinerary/` — Full 5-day and 7-day route planner & permit checklist
+- `/privacy/` — Privacy Policy & live interactive Cookie Ledger (`malabar_consent`, `malabar_theme`, `malabar_last_stop`, `malabar_visits`)

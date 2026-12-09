@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 
-const SITE = "https://kerala-five.oatmealyn.workers.dev";
-const ROUTES = ["/", "/itinerary"];
+const SITE = "https://malabar-atlas.pages.dev";
+const ROUTES = ["/", "/itinerary/", "/privacy/"];
 
 export const GET: APIRoute = () => {
   const urls = ROUTES.map(
