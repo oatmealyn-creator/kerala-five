@@ -49,8 +49,8 @@ import { fiveDayRoute, keralaSpots, sevenDayRoute } from "../data/keralaSpots";
       </div>
 
       <div class="hero-bottom-strip">
-        <span class="mono">Move or click on the lagoon for ripples.</span>
-        <span class="mono" id="hero-ist-clock">Kochi · --:-- IST · Move cursor on water</span>
+        <span class="mono">Click anywhere on the water for ripples · Hover stops below.</span>
+        <span class="mono" id="hero-ist-clock">Kochi · --:-- IST · Western Ghats → Arabian Sea</span>
       </div>
     </div>
   </section>
@@ -79,10 +79,13 @@ import { fiveDayRoute, keralaSpots, sevenDayRoute } from "../data/keralaSpots";
     y: number;
     r: number;
     alpha: number;
+    speed: number;
+    gold: boolean;
   }
 
   function initHeroFX() {
     const stage = document.getElementById("hero-art-backdrop");
+    const heroSection = stage?.closest(".hero-stage") as HTMLElement | null;
     const img = stage?.querySelector(".hero-art-img") as HTMLImageElement | null;
     const canvas = document.getElementById("hero-fx-canvas") as HTMLCanvasElement | null;
     if (!stage || !canvas) return;
@@ -98,32 +101,45 @@ import { fiveDayRoute, keralaSpots, sevenDayRoute } from "../data/keralaSpots";
     const ripples: Ripple[] = [];
     let lastRippleAt = 0;
 
-    const spawnRipple = (clientX: number, clientY: number, strength = 0.75) => {
+    const spawnRipple = (clientX: number, clientY: number, burst = false) => {
       const rect = canvas.getBoundingClientRect();
       const x = clientX - rect.left;
       const y = clientY - rect.top;
-      if (y > rect.height * 0.52) {
-        ripples.push({ x, y, r: 5, alpha: strength });
-        if (ripples.length > 18) ripples.shift();
+      if (x < 0 || x > rect.width || y < 0 || y > rect.height) return;
+      if (burst || y > rect.height * 0.42) {
+        const rings = burst ? 3 : 1;
+        for (let k = 0; k < rings; k++) {
+          ripples.push({
+            x,
+            y,
+            r: 4 + k * 7,
+            alpha: burst ? 0.92 - k * 0.18 : 0.65,
+            speed: burst ? 1.55 - k * 0.18 : 1.15,
+            gold: k % 2 === 0
+          });
+        }
+        while (ripples.length > 26) ripples.shift();
+        if (!raf) raf = requestAnimationFrame(render);
       }
     };
 
-    const onMove = (e: MouseEvent) => {
-      targetX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * -18;
-      targetY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * -10;
+    const onMove = (e: PointerEvent) => {
+      targetX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * -22;
+      targetY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * -12;
       const now = performance.now();
-      if (now - lastRippleAt > 150) {
+      if (now - lastRippleAt > 110) {
         lastRippleAt = now;
-        spawnRipple(e.clientX, e.clientY, 0.55);
+        spawnRipple(e.clientX, e.clientY, false);
       }
     };
 
-    const onClick = (e: MouseEvent) => spawnRipple(e.clientX, e.clientY, 0.95);
+    const onClick = (e: PointerEvent) => spawnRipple(e.clientX, e.clientY, true);
 
-    window.addEventListener("mousemove", onMove, { passive: true });
-    window.addEventListener("click", onClick);
+    (heroSection || window).addEventListener("pointermove", onMove as EventListener, { passive: true });
+    (heroSection || window).addEventListener("pointerdown", onClick as EventListener, { passive: true });
 
     const render = (now: number) => {
+      raf = 0;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const cw = canvas.clientWidth;
       const ch = canvas.clientHeight;
@@ -133,46 +149,48 @@ import { fiveDayRoute, keralaSpots, sevenDayRoute } from "../data/keralaSpots";
       }
 
       if (!reduceMotion && img) {
-        curX += (targetX - curX) * 0.08;
-        curY += (targetY - curY) * 0.08;
-        img.style.transform = `translate3d(${curX.toFixed(2)}px, ${curY.toFixed(2)}px, 0) scale(1.03)`;
+        curX += (targetX - curX) * 0.09;
+        curY += (targetY - curY) * 0.09;
+        img.style.transform = `translate3d(${curX.toFixed(2)}px, ${curY.toFixed(2)}px, 0) scale(1.04)`;
       }
 
       ctx.save();
       ctx.scale(dpr, dpr);
       ctx.clearRect(0, 0, cw, ch);
 
-      const t = reduceMotion ? 0 : now * 0.001;
+      const t = now * 0.001;
 
-      // Subtle drifting gold fireflies over palms & water
-      for (let i = 0; i < 14; i++) {
-        const fx = ((i * 197 + t * (8 + (i % 4) * 3)) % Math.max(1, cw));
-        const fy = ch * 0.35 + ((i * 89) % Math.max(1, ch * 0.5)) + Math.sin(t * 1.1 + i) * 8;
-        const glow = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * 1.8 + i * 1.7));
-        ctx.fillStyle = `rgba(229, 169, 59, ${glow.toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(fx, fy, 1.6, 0, Math.PI * 2);
-        ctx.fill();
+      if (!reduceMotion) {
+        for (let i = 0; i < 16; i++) {
+          const fx = (i * 197 + t * (9 + (i % 4) * 3)) % Math.max(1, cw);
+          const fy = ch * 0.32 + ((i * 89) % Math.max(1, ch * 0.54)) + Math.sin(t * 1.15 + i) * 8;
+          const glow = 0.28 + 0.58 * (0.5 + 0.5 * Math.sin(t * 1.8 + i * 1.7));
+          ctx.fillStyle = `rgba(229, 169, 59, ${glow.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(fx, fy, 1.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
 
-      // Interactive concentric golden lagoon ripples
       for (let i = ripples.length - 1; i >= 0; i--) {
         const rp = ripples[i];
-        rp.r += 1.0;
-        rp.alpha *= 0.96;
+        rp.r += rp.speed;
+        rp.alpha *= 0.958;
         if (rp.alpha < 0.03) {
           ripples.splice(i, 1);
           continue;
         }
-        ctx.strokeStyle = `rgba(229, 169, 59, ${rp.alpha.toFixed(3)})`;
-        ctx.lineWidth = 1.15;
+        ctx.strokeStyle = rp.gold
+          ? `rgba(229, 169, 59, ${rp.alpha.toFixed(3)})`
+          : `rgba(246, 241, 230, ${(rp.alpha * 0.72).toFixed(3)})`;
+        ctx.lineWidth = 1.65;
         ctx.beginPath();
-        ctx.ellipse(rp.x, rp.y, rp.r * 2.1, rp.r * 0.44, 0, 0, Math.PI * 2);
+        ctx.ellipse(rp.x, rp.y, rp.r * 2.15, rp.r * 0.48, 0, 0, Math.PI * 2);
         ctx.stroke();
       }
 
       ctx.restore();
-      if (!reduceMotion) {
+      if (!reduceMotion || ripples.length > 0) {
         raf = requestAnimationFrame(render);
       }
     };
@@ -182,9 +200,9 @@ import { fiveDayRoute, keralaSpots, sevenDayRoute } from "../data/keralaSpots";
     document.addEventListener(
       "astro:before-swap",
       () => {
-        cancelAnimationFrame(raf);
-        window.removeEventListener("mousemove", onMove);
-        window.removeEventListener("click", onClick);
+        if (raf) cancelAnimationFrame(raf);
+        (heroSection || window).removeEventListener("pointermove", onMove as EventListener);
+        (heroSection || window).removeEventListener("pointerdown", onClick as EventListener);
       },
       { once: true }
     );

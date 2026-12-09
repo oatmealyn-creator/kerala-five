@@ -122,8 +122,15 @@ export default function KeralaIndex({ spots }: Props) {
                     onFocus={() => setHoveredId(spot.id)}
                     onBlur={() => setHoveredId(null)}
                     onMouseMove={onSpotlightMove}
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: isDimmed ? 0.28 : 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.25 }}
                     animate={{ opacity: isDimmed ? 0.28 : 1, x: isActive ? 12 : 0 }}
-                    transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                    transition={{
+                      duration: 0.28,
+                      delay: hoveredId ? 0 : idx * 0.04,
+                      ease: [0.16, 1, 0.3, 1]
+                    }}
                     className={`kindex-row spotlight-surface ${isActive ? "is-active" : ""}`}
                   >
                     <div className="krow-left">

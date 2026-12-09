@@ -40,6 +40,7 @@ const { title, description, currentPath = "/" } = Astro.props;
     <ClientRouter />
   </head>
   <body>
+    <div id="scroll-progress" aria-hidden="true"></div>
     <a href="#main-content" class="skip-link">Skip to content</a>
 
     <header class="site-topbar">
@@ -143,6 +144,15 @@ const { title, description, currentPath = "/" } = Astro.props;
 
         const clockEl = document.getElementById("ist-clock");
         const heroClockEl = document.getElementById("hero-ist-clock");
+        const progressEl = document.getElementById("scroll-progress");
+        const updateScroll = () => {
+          if (!progressEl) return;
+          const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          const ratio = Math.min(1, Math.max(0, window.scrollY / max));
+          progressEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
+        };
+        updateScroll();
+        window.addEventListener("scroll", updateScroll, { passive: true });
         const updateClock = () => {
           const formatted = new Intl.DateTimeFormat("en-IN", {
             timeZone: "Asia/Kolkata",
@@ -151,14 +161,17 @@ const { title, description, currentPath = "/" } = Astro.props;
             hour12: true
           }).format(new Date());
           if (clockEl) clockEl.textContent = `KERALA · ${formatted.toUpperCase()} IST`;
-          if (heroClockEl) heroClockEl.textContent = `Kochi · ${formatted.toUpperCase()} IST · Move cursor on water`;
+          if (heroClockEl) heroClockEl.textContent = `Kochi · ${formatted.toUpperCase()} IST · Western Ghats → Arabian Sea`;
         };
         updateClock();
         const timer = window.setInterval(updateClock, 30000);
 
         document.addEventListener(
           "astro:before-swap",
-          () => window.clearInterval(timer),
+          () => {
+            window.clearInterval(timer);
+            window.removeEventListener("scroll", updateScroll);
+          },
           { once: true }
         );
       }
@@ -167,6 +180,19 @@ const { title, description, currentPath = "/" } = Astro.props;
     </script>
 
     <style is:global>
+      #scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: var(--accent);
+        transform-origin: 0 50%;
+        transform: scaleX(0);
+        z-index: 80;
+        pointer-events: none;
+      }
+
       .site-topbar {
         position: sticky;
         top: 0;
