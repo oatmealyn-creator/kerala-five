@@ -1,0 +1,143 @@
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+@import "@fontsource/bricolage-grotesque/500.css";
+@import "@fontsource/bricolage-grotesque/600.css";
+@import "@fontsource/bricolage-grotesque/700.css";
+@import "@fontsource/geist/400.css";
+@import "@fontsource/geist/500.css";
+@import "@fontsource/geist/600.css";
+@import "@fontsource/geist-mono/400.css";
+@import "@fontsource/geist-mono/500.css";
+
+:root {
+  color-scheme: light;
+
+  /* Strict 3-color editorial palette */
+  --paper: #ece5d3;
+  --ink: #15110b;
+  --accent: #d8341a;
+
+  /* Opacity derivatives strictly from the 3 colors */
+  --ink-70: rgba(21, 17, 11, 0.72);
+  --ink-50: rgba(21, 17, 11, 0.54);
+  --ink-20: rgba(21, 17, 11, 0.16);
+  --ink-10: rgba(21, 17, 11, 0.08);
+  --paper-glass: rgba(236, 229, 211, 0.68);
+  --paper-glass-strong: rgba(236, 229, 211, 0.84);
+  --paper-tint: rgba(255, 252, 244, 0.42);
+  --accent-soft: rgba(216, 52, 26, 0.11);
+
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Geist", system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+
+  --ease-craft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  background: var(--paper);
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+/* Subtle paper ambient field + hairline architectural grid (strictly paper + ink + subtle accent glow) */
+.ambient-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(62rem 36rem at 86% 6%, rgba(216, 52, 26, 0.075), transparent 65%),
+    radial-gradient(48rem 32rem at 10% 42%, rgba(21, 17, 11, 0.045), transparent 70%),
+    linear-gradient(to right, rgba(21, 17, 11, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(21, 17, 11, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 72px 72px, 72px 72px;
+}
+
+/* Clean editorial glass surface */
+.glass-panel {
+  background: linear-gradient(155deg, var(--paper-tint), var(--paper-glass));
+  backdrop-filter: blur(18px) saturate(1.15);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  border: 1px solid var(--ink-20);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 14px 36px -22px rgba(21, 17, 11, 0.28);
+}
+
+.glass-pill {
+  background: var(--paper-glass-strong);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--ink-20);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.mono-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-50);
+}
+
+.editorial-serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+.display-sans {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.container-editorial {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.1rem, 3.5vw, 2.5rem);
+}
+
+a {
+  color: inherit;
+}
+
+a.editorial-link {
+  text-decoration: none;
+  border-bottom: 1.5px solid var(--accent);
+  transition: background-color 0.2s var(--ease-craft), color 0.2s var(--ease-craft);
+}
+
+a.editorial-link:hover {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

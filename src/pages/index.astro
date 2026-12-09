@@ -1,0 +1,793 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import RouteExplorer from "../components/RouteExplorer";
+import ItineraryToggle from "../components/ItineraryToggle";
+import { fiveDayRoute, keralaSpots, sevenDayRoute } from "../data/keralaSpots";
+---
+
+<BaseLayout
+  title="Top 5 Must-Visit Tourist Spots in Kerala — Editorial Field Guide"
+  description="Plan an unhurried trip through Kerala: Munnar tea ridges, Alleppey backwaters, Fort Kochi spice alleys, Wayanad caves, and Varkala red cliffs."
+  currentPath="/"
+>
+  <section class="hero container-editorial">
+    <div class="hero-copy">
+      <div class="hero-kicker-row">
+        <span class="mono-kicker">Kerala Field Guide · 05 Curated Stops</span>
+        <span class="pill-tag">Best Window: Oct – Mar</span>
+      </div>
+
+      <h1 class="editorial-serif hero-title">
+        Top 5 Must-Visit Tourist Spots in <em>Kerala</em>
+      </h1>
+
+      <p class="hero-lead">
+        Between the misty Western Ghats and the Arabian Sea lies a remarkably compact stretch of
+        waterways, tea valleys, spice harbors, and red laterite cliffs. Here is the structured
+        guide to experiencing the five places that define the state—without tourist-trap clutter.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#explore" class="btn-primary">Explore the 5 Spots ↓</a>
+        <a href="/itinerary" class="btn-glass">View 7-Day Route →</a>
+      </div>
+    </div>
+
+    <aside class="hero-card glass-panel" aria-label="Kerala route overview">
+      <div class="hero-card-head">
+        <span class="mono-kicker">At a Glance</span>
+        <span class="mono-kicker accent-text">8.5° N – 11.7° N</span>
+      </div>
+
+      <ul class="mini-index">
+        {
+          keralaSpots.map((spot) => (
+            <li>
+              <a href={`#${spot.id}`}>
+                <span class="idx-num">{spot.index}</span>
+                <span class="idx-name display-sans">{spot.name}</span>
+                <span class="idx-meta">{spot.categoryLabel}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="hero-card-foot">
+        <span>Ideal circuit: 5–7 days</span>
+        <span>COK / CCJ → TRV</span>
+      </div>
+    </aside>
+  </section>
+
+  <section id="explore" class="section-block container-editorial">
+    <RouteExplorer client:load spots={keralaSpots} />
+  </section>
+
+  <section class="section-block container-editorial spots-stack" aria-label="Detailed spot guides">
+    <div class="section-intro">
+      <span class="mono-kicker">In-Depth Breakdown</span>
+      <h2 class="display-sans section-title">The Five Essential Stops</h2>
+    </div>
+
+    {
+      keralaSpots.map((spot) => (
+        <article id={spot.id} class="spot-article glass-panel">
+          <div class="spot-article-head">
+            <div>
+              <span class="mono-kicker">
+                {spot.index} · {spot.region}
+              </span>
+              <h2 class="editorial-serif spot-article-title">{spot.name}</h2>
+            </div>
+            <div class="spot-badges">
+              <span class="glass-pill badge-item">{spot.elevation}</span>
+              <span class="glass-pill badge-item">{spot.bestWindow}</span>
+              <span class="glass-pill badge-item">{spot.stayDuration}</span>
+            </div>
+          </div>
+
+          <p class="spot-summary">{spot.summary}</p>
+
+          <div class="spot-columns">
+            <div>
+              <h3 class="display-sans subheading">
+                <span class="dot" aria-hidden="true" /> Highlights & Experiences
+              </h3>
+              <ul class="clean-list">
+                {spot.highlights.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="display-sans subheading">
+                <span class="dot" aria-hidden="true" /> Best Time & How to Reach
+              </h3>
+              <ul class="clean-list">
+                {spot.reachAndTiming.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div class="insider-strip">
+            <span class="mono-kicker accent-text">Local Note</span>
+            <p>{spot.insiderNote}</p>
+          </div>
+        </article>
+      ))
+    }
+  </section>
+
+  <section id="planner" class="section-block container-editorial">
+    <div class="section-intro">
+      <span class="mono-kicker">Planning & Logistics</span>
+      <h2 class="display-sans section-title">How to Stitch Them Together</h2>
+    </div>
+
+    <div class="planner-grid">
+      <ItineraryToggle client:visible fiveDay={fiveDayRoute} sevenDay={sevenDayRoute} />
+
+      <div class="tips-stack">
+        <div class="tip-card glass-panel">
+          <span class="mono-kicker">01 · Seasonality</span>
+          <h3 class="display-sans">October through March</h3>
+          <p>
+            Post-monsoon greenery peaks in October, while November–February gives crisp hill
+            mornings in Munnar and calm canal evenings in Alleppey.
+          </p>
+        </div>
+
+        <div class="tip-card glass-panel">
+          <span class="mono-kicker">02 · Getting Around</span>
+          <h3 class="display-sans">Open-Jaw Airports</h3>
+          <p>
+            Fly into Kochi (COK) or Kozhikode (CCJ) and fly out of Trivandrum (TRV) so you never
+            double back along the coastal highway.
+          </p>
+        </div>
+
+        <div class="tip-card glass-panel">
+          <span class="mono-kicker">03 · Packing & Etiquette</span>
+          <h3 class="display-sans">Breathable + One Layer</h3>
+          <p>
+            Pack cottons for Kochi and Varkala, a light fleece for Munnar nights, and modest wear
+            when visiting temples around Fort Kochi and Varkala.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block container-editorial">
+    <div class="cta-banner glass-panel">
+      <div>
+        <span class="mono-kicker accent-text">Ready to plan?</span>
+        <h2 class="editorial-serif cta-title">Get the day-by-day Kerala checklist</h2>
+        <p class="cta-sub">
+          Review exact transit times, packing essentials, and local booking tips before you lock your
+          dates.
+        </p>
+      </div>
+      <div class="cta-actions">
+        <a href="/itinerary" class="btn-primary">Open 7-Day Itinerary →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style is:global>
+  .accent-text {
+    color: var(--accent);
+  }
+
+  .hero {
+    padding-top: clamp(2.5rem, 6vw, 4.75rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+    gap: clamp(1.75rem, 4vw, 3.25rem);
+    align-items: start;
+  }
+
+  .hero-kicker-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .pill-tag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid rgba(216, 52, 26, 0.28);
+  }
+
+  .hero-title {
+    font-size: clamp(2.85rem, 6.4vw, 4.9rem);
+    line-height: 0.98;
+    margin: 0 0 1.35rem;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-lead {
+    margin: 0 0 1.85rem;
+    max-width: 39rem;
+    font-size: 1.06rem;
+    color: var(--ink-70);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  .btn-primary,
+  .btn-glass {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.78rem 1.3rem;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    text-decoration: none;
+    transition: transform 0.22s var(--ease-craft), background-color 0.22s var(--ease-craft), color 0.22s var(--ease-craft);
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--paper);
+    border: 1px solid var(--ink);
+  }
+
+  .btn-primary:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  .btn-glass {
+    background: var(--paper-glass-strong);
+    color: var(--ink);
+    border: 1px solid var(--ink-20);
+    backdrop-filter: blur(12px);
+  }
+
+  .btn-glass:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  .hero-card {
+    border-radius: 1.15rem;
+    padding: 1.35rem 1.4rem;
+  }
+
+  .hero-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--ink-10);
+  }
+
+  .mini-index {
+    list-style: none;
+    margin: 0.4rem 0 0.85rem;
+    padding: 0;
+  }
+
+  .mini-index li + li {
+    border-top: 1px solid var(--ink-10);
+  }
+
+  .mini-index a {
+    display: grid;
+    grid-template-columns: 2.1rem 1fr auto;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.75rem 0.35rem;
+    text-decoration: none;
+    transition: padding-left 0.22s var(--ease-craft), color 0.2s var(--ease-craft);
+  }
+
+  .mini-index a:hover {
+    padding-left: 0.65rem;
+    color: var(--accent);
+  }
+
+  .idx-num {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+  }
+
+  .idx-name {
+    font-weight: 600;
+    font-size: 0.98rem;
+  }
+
+  .idx-meta {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-50);
+  }
+
+  .hero-card-foot {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--ink-10);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-50);
+  }
+
+  .section-block {
+    margin-top: clamp(3.8rem, 7vw, 5.75rem);
+  }
+
+  .section-intro {
+    margin-bottom: 1.75rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+    margin: 0.25rem 0 0;
+  }
+
+  /* RouteExplorer Island */
+  .explorer-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .explorer-title {
+    margin: 0.2rem 0 0;
+    font-size: clamp(1.6rem, 3vw, 2.15rem);
+  }
+
+  .filter-bar {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0.28rem;
+    border-radius: 999px;
+  }
+
+  .filter-btn {
+    position: relative;
+    border: 0;
+    background: transparent;
+    color: var(--ink-70);
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color 0.2s var(--ease-craft);
+  }
+
+  .filter-btn.is-active {
+    color: var(--paper);
+  }
+
+  .filter-pill-bg {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: var(--ink);
+    z-index: 0;
+  }
+
+  .filter-label {
+    position: relative;
+    z-index: 1;
+  }
+
+  .explorer-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 1.25rem;
+    align-items: stretch;
+  }
+
+  .spot-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .spot-row {
+    width: 100%;
+    text-align: left;
+    border-radius: 0.95rem;
+    padding: 1rem 1.15rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    cursor: pointer;
+    color: inherit;
+    transition: border-color 0.22s var(--ease-craft), transform 0.22s var(--ease-craft);
+  }
+
+  .spot-row:hover {
+    border-color: var(--ink-50);
+    transform: translateX(2px);
+  }
+
+  .spot-row.is-selected {
+    border-color: var(--accent);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.5),
+      0 14px 32px -20px rgba(216, 52, 26, 0.42);
+  }
+
+  .spot-row-left {
+    display: flex;
+    align-items: center;
+    gap: 0.95rem;
+  }
+
+  .spot-idx {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--accent);
+  }
+
+  .spot-name {
+    font-weight: 600;
+    font-size: 1.05rem;
+  }
+
+  .spot-region {
+    font-size: 0.83rem;
+    color: var(--ink-50);
+  }
+
+  .spot-row-right {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--ink-50);
+  }
+
+  .spot-arrow {
+    color: var(--accent);
+  }
+
+  .preview-card {
+    border-radius: 1.15rem;
+    padding: 1.55rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.1rem;
+  }
+
+  .preview-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .coord-tag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--ink-50);
+  }
+
+  .preview-heading {
+    font-size: clamp(2.1rem, 4vw, 2.8rem);
+    line-height: 1;
+    margin: 0;
+  }
+
+  .preview-tagline {
+    margin: 0;
+    font-size: 1.02rem;
+    color: var(--ink-70);
+  }
+
+  .preview-specs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    padding-block: 0.95rem;
+    border-block: 1px solid var(--ink-10);
+  }
+
+  .preview-specs strong {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+
+  .preview-note {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--ink-70);
+    line-height: 1.55;
+  }
+
+  .note-badge {
+    display: inline-block;
+    margin-right: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 0.14rem 0.45rem;
+    border-radius: 0.35rem;
+  }
+
+  .preview-jump {
+    align-self: flex-start;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--accent);
+    padding-bottom: 2px;
+  }
+
+  /* Detailed Spot Articles */
+  .spots-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .spot-article {
+    border-radius: 1.25rem;
+    padding: clamp(1.35rem, 3.2vw, 2.2rem);
+    scroll-margin-top: 5.5rem;
+  }
+
+  .spot-article-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    padding-bottom: 1.1rem;
+    border-bottom: 1px solid var(--ink-10);
+  }
+
+  .spot-article-title {
+    margin: 0.25rem 0 0;
+    font-size: clamp(2rem, 4.2vw, 2.9rem);
+    line-height: 1.02;
+  }
+
+  .spot-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .badge-item {
+    border-radius: 999px;
+    padding: 0.3rem 0.72rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-70);
+  }
+
+  .spot-summary {
+    margin: 1.2rem 0 1.45rem;
+    font-size: 1.02rem;
+    color: var(--ink-70);
+    max-width: 58rem;
+  }
+
+  .spot-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .subheading {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 0.7rem;
+    font-size: 0.98rem;
+    font-weight: 600;
+  }
+
+  .subheading .dot {
+    width: 0.42rem;
+    height: 0.42rem;
+    border-radius: 999px;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .clean-list {
+    margin: 0;
+    padding-left: 1.15rem;
+    color: var(--ink-70);
+    font-size: 0.95rem;
+  }
+
+  .clean-list li + li {
+    margin-top: 0.45rem;
+  }
+
+  .insider-strip {
+    margin-top: 1.4rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--ink-10);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+
+  .insider-strip p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--ink-70);
+  }
+
+  /* Planner + Tips */
+  .planner-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .itinerary-box {
+    border-radius: 1.2rem;
+    padding: 1.5rem;
+  }
+
+  .itinerary-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .itinerary-title {
+    margin: 0.2rem 0 0;
+    font-size: 1.35rem;
+  }
+
+  .itinerary-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .itinerary-row {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: 0.9rem;
+    padding-block: 0.9rem;
+    border-top: 1px solid var(--ink-10);
+  }
+
+  .itinerary-day {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    padding-top: 0.18rem;
+  }
+
+  .itinerary-top-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.4rem;
+  }
+
+  .itinerary-route {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--ink-50);
+  }
+
+  .itinerary-body p {
+    margin: 0.25rem 0 0;
+    font-size: 0.92rem;
+    color: var(--ink-70);
+  }
+
+  .tips-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+  }
+
+  .tip-card {
+    border-radius: 1.05rem;
+    padding: 1.2rem 1.3rem;
+  }
+
+  .tip-card h3 {
+    margin: 0.25rem 0 0.4rem;
+    font-size: 1.06rem;
+  }
+
+  .tip-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--ink-70);
+  }
+
+  .cta-banner {
+    border-radius: 1.25rem;
+    padding: clamp(1.5rem, 3.5vw, 2.35rem);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .cta-title {
+    margin: 0.25rem 0 0.4rem;
+    font-size: clamp(1.9rem, 3.6vw, 2.65rem);
+    line-height: 1.05;
+  }
+
+  .cta-sub {
+    margin: 0;
+    max-width: 36rem;
+    color: var(--ink-70);
+  }
+
+  @media (max-width: 900px) {
+    .hero,
+    .explorer-grid,
+    .planner-grid,
+    .spot-columns {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kerala-five.oatmealyn.workers.dev/sitemap.xml

@@ -1,0 +1,39 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="404 — Page Not Found · kerala.05"
+  description="The requested route does not exist on this Kerala field guide."
+>
+  <section class="container-editorial not-found">
+    <div class="glass-panel nf-card">
+      <span class="mono-kicker accent-text">404 · Route Off Map</span>
+      <h1 class="editorial-serif nf-title">Nothing at this coordinate.</h1>
+      <p>Head back to the curated 5-stop Kerala field guide or open the 7-day itinerary.</p>
+      <div class="nf-actions">
+        <a href="/" class="btn-primary">Return to Field Guide →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding-top: 5rem;
+    max-width: 42rem;
+  }
+  .nf-card {
+    border-radius: 1.25rem;
+    padding: 2.4rem;
+  }
+  .nf-title {
+    margin: 0.4rem 0 0.8rem;
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    line-height: 1.02;
+  }
+  .nf-card p {
+    margin: 0 0 1.6rem;
+    color: var(--ink-70);
+  }
+</style>
