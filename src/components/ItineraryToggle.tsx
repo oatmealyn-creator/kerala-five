@@ -13,14 +13,14 @@ export default function ItineraryToggle({ fiveDay, sevenDay }: Props) {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="itinerary-box glass-panel">
-        <div className="itinerary-head">
+      <div className="pacing-box glass-surface">
+        <div className="pacing-head">
           <div>
-            <span className="mono-kicker">Route Planner · North to South</span>
-            <h3 className="display-sans itinerary-title">Suggested Pacing</h3>
+            <span className="mono-label">Circuit Configuration</span>
+            <h3 className="pacing-title">North-to-South Pacing</h3>
           </div>
 
-          <div className="filter-bar glass-pill" role="tablist" aria-label="Trip duration">
+          <div className="mode-switch" role="tablist" aria-label="Trip duration">
             {(["5", "7"] as const).map((opt) => {
               const active = mode === opt;
               return (
@@ -30,16 +30,16 @@ export default function ItineraryToggle({ fiveDay, sevenDay }: Props) {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setMode(opt)}
-                  className={`filter-btn ${active ? "is-active" : ""}`}
+                  className={`mode-btn ${active ? "is-active" : ""}`}
                 >
                   {active && (
                     <motion.span
-                      layoutId="duration-pill"
-                      className="filter-pill-bg"
-                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                      layoutId="pacing-pill"
+                      className="mode-bg"
+                      transition={{ type: "spring", stiffness: 400, damping: 32 }}
                     />
                   )}
-                  <span className="filter-label">{opt} Days</span>
+                  <span className="mode-text">{opt} Days</span>
                 </button>
               );
             })}
@@ -52,16 +52,16 @@ export default function ItineraryToggle({ fiveDay, sevenDay }: Props) {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="itinerary-list"
+            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            className="pacing-list"
           >
             {days.map((item) => (
-              <li key={item.day} className="itinerary-row">
-                <div className="itinerary-day">{item.day}</div>
-                <div className="itinerary-body">
-                  <div className="itinerary-top-row">
-                    <strong className="display-sans">{item.title}</strong>
-                    <span className="itinerary-route">{item.route}</span>
+              <li key={item.day} className="pacing-row">
+                <span className="pacing-day mono-label accent">{item.day}</span>
+                <div className="pacing-main">
+                  <div className="pacing-top">
+                    <strong>{item.title}</strong>
+                    <span className="mono-label">{item.route}</span>
                   </div>
                   <p>{item.focus}</p>
                 </div>

@@ -1,792 +1,803 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import RouteExplorer from "../components/RouteExplorer";
+import DestinationDeck from "../components/DestinationDeck";
 import ItineraryToggle from "../components/ItineraryToggle";
 import { fiveDayRoute, keralaSpots, sevenDayRoute } from "../data/keralaSpots";
 ---
 
 <BaseLayout
-  title="Top 5 Must-Visit Tourist Spots in Kerala — Editorial Field Guide"
-  description="Plan an unhurried trip through Kerala: Munnar tea ridges, Alleppey backwaters, Fort Kochi spice alleys, Wayanad caves, and Varkala red cliffs."
+  title="KERALA // 05 — Top 5 Must-Visit Tourist Spots in Kerala"
+  description="Precision editorial field guide to Kerala's five essential stops: Munnar, Alleppey, Fort Kochi, Wayanad, and Varkala."
   currentPath="/"
 >
-  <section class="hero container-editorial">
-    <div class="hero-copy">
-      <div class="hero-kicker-row">
-        <span class="mono-kicker">Kerala Field Guide · 05 Curated Stops</span>
-        <span class="pill-tag">Best Window: Oct – Mar</span>
-      </div>
+  <!-- Band 1: Full-Viewport Architectural Hero -->
+  <section class="hero-band frame">
+    <div class="hero-top-meta">
+      <span class="mono-label">FIELD GUIDE · 05 COORDINATES</span>
+      <span class="mono-label accent">OCTOBER — MARCH WINDOW</span>
+    </div>
 
-      <h1 class="editorial-serif hero-title">
-        Top 5 Must-Visit Tourist Spots in <em>Kerala</em>
+    <div class="hero-grid">
+      <h1 class="hero-headline">
+        <span>Top 5 Must-Visit</span>
+        <span>Tourist Spots</span>
+        <span class="accent">in Kerala</span>
       </h1>
 
-      <p class="hero-lead">
-        Between the misty Western Ghats and the Arabian Sea lies a remarkably compact stretch of
-        waterways, tea valleys, spice harbors, and red laterite cliffs. Here is the structured
-        guide to experiencing the five places that define the state—without tourist-trap clutter.
-      </p>
+      <div class="hero-right">
+        <p class="hero-desc">
+          A compact strip between 1,600-meter tea ridges and the Arabian Sea. Five curated stops
+          engineered into a single north-to-south route without tourist-trap detours.
+        </p>
 
-      <div class="hero-actions">
-        <a href="#explore" class="btn-primary">Explore the 5 Spots ↓</a>
-        <a href="/itinerary" class="btn-glass">View 7-Day Route →</a>
+        <div class="hero-actions">
+          <a href="#sequence" class="arch-btn primary">Explore 01 → 05 ↓</a>
+          <a href="/itinerary" class="arch-btn ghost">7-Day Circuit ↗</a>
+        </div>
       </div>
     </div>
 
-    <aside class="hero-card glass-panel" aria-label="Kerala route overview">
-      <div class="hero-card-head">
-        <span class="mono-kicker">At a Glance</span>
-        <span class="mono-kicker accent-text">8.5° N – 11.7° N</span>
-      </div>
-
-      <ul class="mini-index">
-        {
-          keralaSpots.map((spot) => (
-            <li>
-              <a href={`#${spot.id}`}>
-                <span class="idx-num">{spot.index}</span>
-                <span class="idx-name display-sans">{spot.name}</span>
-                <span class="idx-meta">{spot.categoryLabel}</span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-
-      <div class="hero-card-foot">
-        <span>Ideal circuit: 5–7 days</span>
-        <span>COK / CCJ → TRV</span>
-      </div>
-    </aside>
+    <div class="hero-bottom-bar">
+      <span class="mono-label">Scroll down to inspect sequence</span>
+      <span class="mono-label">COK / CCJ → TRV OPEN-JAW</span>
+    </div>
   </section>
 
-  <section id="explore" class="section-block container-editorial">
-    <RouteExplorer client:load spots={keralaSpots} />
+  <!-- Band 2: Statement Band -->
+  <section class="statement-band frame">
+    <div class="statement-inner">
+      <span class="mono-label accent">— ROUTE THESIS</span>
+      <h2 class="statement-copy">
+        Highlands, backwaters, spice harbors, rainforests, and red laterite cliffs — mapped with
+        zero filler.
+      </h2>
+    </div>
   </section>
 
-  <section class="section-block container-editorial spots-stack" aria-label="Detailed spot guides">
-    <div class="section-intro">
-      <span class="mono-kicker">In-Depth Breakdown</span>
-      <h2 class="display-sans section-title">The Five Essential Stops</h2>
+  <!-- Band 3: Sequential 01..05 Glassy Telemetry Deck -->
+  <section id="sequence" class="section-band frame">
+    <div class="band-header">
+      <span class="mono-label">01 / INTERACTIVE SEQUENCE</span>
+      <span class="mono-label">SELECT STOP OR SCRUB PROFILE</span>
+    </div>
+    <DestinationDeck client:load spots={keralaSpots} />
+  </section>
+
+  <!-- Band 4: Full Architectural Spec Index (All 5 Destinations) -->
+  <section id="stops" class="section-band frame">
+    <div class="band-header">
+      <span class="mono-label">02 / COMPLETE SPEC INDEX</span>
+      <span class="mono-label">HIGHLIGHTS · TRANSIT · TIMING</span>
     </div>
 
-    {
-      keralaSpots.map((spot) => (
-        <article id={spot.id} class="spot-article glass-panel">
-          <div class="spot-article-head">
-            <div>
-              <span class="mono-kicker">
-                {spot.index} · {spot.region}
-              </span>
-              <h2 class="editorial-serif spot-article-title">{spot.name}</h2>
-            </div>
-            <div class="spot-badges">
-              <span class="glass-pill badge-item">{spot.elevation}</span>
-              <span class="glass-pill badge-item">{spot.bestWindow}</span>
-              <span class="glass-pill badge-item">{spot.stayDuration}</span>
-            </div>
-          </div>
+    <div class="stops-table">
+      {
+        keralaSpots.map((spot) => (
+          <article id={spot.id} class="stop-row">
+            <div class="stop-left">
+              <div class="stop-id-row">
+                <span class="mono-label accent">{spot.index}</span>
+                <span class="mono-label">{spot.coordinates}</span>
+              </div>
+              <h2 class="stop-name">{spot.name}</h2>
+              <p class="stop-region">{spot.region}</p>
 
-          <p class="spot-summary">{spot.summary}</p>
-
-          <div class="spot-columns">
-            <div>
-              <h3 class="display-sans subheading">
-                <span class="dot" aria-hidden="true" /> Highlights & Experiences
-              </h3>
-              <ul class="clean-list">
-                {spot.highlights.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
+              <div class="stop-kv">
+                <div>
+                  <span class="mono-label">Elevation</span>
+                  <span>{spot.elevation}</span>
+                </div>
+                <div>
+                  <span class="mono-label">Window</span>
+                  <span>{spot.bestWindow}</span>
+                </div>
+                <div>
+                  <span class="mono-label">Stay</span>
+                  <span>{spot.stayDuration}</span>
+                </div>
+              </div>
             </div>
 
-            <div>
-              <h3 class="display-sans subheading">
-                <span class="dot" aria-hidden="true" /> Best Time & How to Reach
-              </h3>
-              <ul class="clean-list">
-                {spot.reachAndTiming.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
+            <div class="stop-right">
+              <p class="stop-summary">{spot.summary}</p>
 
-          <div class="insider-strip">
-            <span class="mono-kicker accent-text">Local Note</span>
-            <p>{spot.insiderNote}</p>
-          </div>
-        </article>
-      ))
-    }
+              <div class="stop-details-grid">
+                <div>
+                  <h3 class="detail-head">Highlights & Experiences</h3>
+                  <ul class="detail-list">
+                    {spot.highlights.map((h) => (
+                      <li>{h}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div>
+                  <h3 class="detail-head">Best Time & How to Reach</h3>
+                  <ul class="detail-list">
+                    {spot.reachAndTiming.map((r) => (
+                      <li>{r}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <div class="stop-note glass-surface">
+                <span class="mono-label accent">LOCAL NOTE</span>
+                <p>{spot.insiderNote}</p>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
   </section>
 
-  <section id="planner" class="section-block container-editorial">
-    <div class="section-intro">
-      <span class="mono-kicker">Planning & Logistics</span>
-      <h2 class="display-sans section-title">How to Stitch Them Together</h2>
+  <!-- Band 5: Pacing & Logistics -->
+  <section id="pacing" class="section-band frame">
+    <div class="band-header">
+      <span class="mono-label">03 / LOGISTICS & PACING</span>
+      <span class="mono-label">5-DAY OR 7-DAY CIRCUIT</span>
     </div>
 
-    <div class="planner-grid">
+    <div class="logistics-grid">
       <ItineraryToggle client:visible fiveDay={fiveDayRoute} sevenDay={sevenDayRoute} />
 
-      <div class="tips-stack">
-        <div class="tip-card glass-panel">
-          <span class="mono-kicker">01 · Seasonality</span>
-          <h3 class="display-sans">October through March</h3>
+      <div class="logistics-specs">
+        <div class="spec-panel glass-surface">
+          <span class="mono-label accent">01 · SEASON WINDOW</span>
+          <h3>October through March</h3>
           <p>
-            Post-monsoon greenery peaks in October, while November–February gives crisp hill
-            mornings in Munnar and calm canal evenings in Alleppey.
+            Post-monsoon greenery peaks in October; November–February delivers crisp Munnar dawns
+            and calm Alleppey evenings.
           </p>
         </div>
 
-        <div class="tip-card glass-panel">
-          <span class="mono-kicker">02 · Getting Around</span>
-          <h3 class="display-sans">Open-Jaw Airports</h3>
+        <div class="spec-panel glass-surface">
+          <span class="mono-label accent">02 · AIRPORTS</span>
+          <h3>Open-Jaw Routing</h3>
           <p>
-            Fly into Kochi (COK) or Kozhikode (CCJ) and fly out of Trivandrum (TRV) so you never
-            double back along the coastal highway.
+            Fly into Kochi (COK) or Kozhikode (CCJ) and depart from Trivandrum (TRV) to avoid
+            doubling back on coastal highways.
           </p>
         </div>
 
-        <div class="tip-card glass-panel">
-          <span class="mono-kicker">03 · Packing & Etiquette</span>
-          <h3 class="display-sans">Breathable + One Layer</h3>
+        <div class="spec-panel glass-surface">
+          <span class="mono-label accent">03 · CHECKLIST</span>
+          <h3>Full 7-Day Field Kit</h3>
           <p>
-            Pack cottons for Kochi and Varkala, a light fleece for Munnar nights, and modest wear
-            when visiting temples around Fort Kochi and Varkala.
+            Permit lead times for Eravikulam and Chembra Peak plus exact packing layers on the
+            companion route sheet.
           </p>
+          <a href="/itinerary" class="inline-cta">Open 7-Day Itinerary →</a>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section-block container-editorial">
-    <div class="cta-banner glass-panel">
-      <div>
-        <span class="mono-kicker accent-text">Ready to plan?</span>
-        <h2 class="editorial-serif cta-title">Get the day-by-day Kerala checklist</h2>
-        <p class="cta-sub">
-          Review exact transit times, packing essentials, and local booking tips before you lock your
-          dates.
-        </p>
-      </div>
-      <div class="cta-actions">
-        <a href="/itinerary" class="btn-primary">Open 7-Day Itinerary →</a>
       </div>
     </div>
   </section>
 </BaseLayout>
 
 <style is:global>
-  .accent-text {
-    color: var(--accent);
+  /* Hero */
+  .hero-band {
+    min-height: calc(100svh - 3.75rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-top: clamp(2rem, 5vw, 4rem);
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--fg-12);
   }
 
-  .hero {
-    padding-top: clamp(2.5rem, 6vw, 4.75rem);
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
-    gap: clamp(1.75rem, 4vw, 3.25rem);
-    align-items: start;
-  }
-
-  .hero-kicker-row {
+  .hero-top-meta {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem;
-    margin-bottom: 1.1rem;
+    justify-content: space-between;
+    gap: 1rem;
   }
 
-  .pill-tag {
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 0.25rem 0.6rem;
-    border-radius: 999px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    border: 1px solid rgba(216, 52, 26, 0.28);
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: end;
+    margin-block: auto;
+    padding-block: 3rem;
   }
 
-  .hero-title {
-    font-size: clamp(2.85rem, 6.4vw, 4.9rem);
-    line-height: 0.98;
-    margin: 0 0 1.35rem;
+  .hero-headline {
+    margin: 0;
+    font-size: clamp(3rem, 7.6vw, 6.75rem);
+    font-weight: 500;
+    line-height: 0.94;
+    letter-spacing: -0.045em;
   }
 
-  .hero-title em {
-    font-style: italic;
-    color: var(--accent);
+  .hero-headline span {
+    display: block;
   }
 
-  .hero-lead {
-    margin: 0 0 1.85rem;
-    max-width: 39rem;
-    font-size: 1.06rem;
-    color: var(--ink-70);
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    padding-bottom: 0.4rem;
+  }
+
+  .hero-desc {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--fg-75);
+    line-height: 1.6;
   }
 
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.85rem;
+    gap: 0.75rem;
   }
 
-  .btn-primary,
-  .btn-glass {
+  .arch-btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
-    padding: 0.78rem 1.3rem;
-    border-radius: 999px;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: 2px;
     font-family: var(--font-mono);
-    font-size: 0.76rem;
+    font-size: 0.72rem;
     text-transform: uppercase;
-    letter-spacing: 0.09em;
+    letter-spacing: 0.12em;
     text-decoration: none;
-    transition: transform 0.22s var(--ease-craft), background-color 0.22s var(--ease-craft), color 0.22s var(--ease-craft);
+    transition: background-color 0.25s var(--ease-precision), color 0.25s var(--ease-precision), border-color 0.25s var(--ease-precision);
   }
 
-  .btn-primary {
-    background: var(--ink);
-    color: var(--paper);
-    border: 1px solid var(--ink);
+  .arch-btn.primary {
+    background: var(--fg);
+    color: var(--bg);
+    border: 1px solid var(--fg);
   }
 
-  .btn-primary:hover {
+  .arch-btn.primary:hover {
     background: var(--accent);
     border-color: var(--accent);
-    transform: translateY(-1px);
   }
 
-  .btn-glass {
-    background: var(--paper-glass-strong);
-    color: var(--ink);
-    border: 1px solid var(--ink-20);
+  .arch-btn.ghost {
+    background: rgba(238, 236, 232, 0.03);
+    color: var(--fg);
+    border: 1px solid var(--fg-24);
     backdrop-filter: blur(12px);
   }
 
-  .btn-glass:hover {
+  .arch-btn.ghost:hover {
     border-color: var(--accent);
     color: var(--accent);
-    transform: translateY(-1px);
   }
 
-  .hero-card {
-    border-radius: 1.15rem;
-    padding: 1.35rem 1.4rem;
-  }
-
-  .hero-card-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-bottom: 0.85rem;
-    border-bottom: 1px solid var(--ink-10);
-  }
-
-  .mini-index {
-    list-style: none;
-    margin: 0.4rem 0 0.85rem;
-    padding: 0;
-  }
-
-  .mini-index li + li {
-    border-top: 1px solid var(--ink-10);
-  }
-
-  .mini-index a {
-    display: grid;
-    grid-template-columns: 2.1rem 1fr auto;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.75rem 0.35rem;
-    text-decoration: none;
-    transition: padding-left 0.22s var(--ease-craft), color 0.2s var(--ease-craft);
-  }
-
-  .mini-index a:hover {
-    padding-left: 0.65rem;
-    color: var(--accent);
-  }
-
-  .idx-num {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--accent);
-  }
-
-  .idx-name {
-    font-weight: 600;
-    font-size: 0.98rem;
-  }
-
-  .idx-meta {
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-50);
-  }
-
-  .hero-card-foot {
-    display: flex;
-    justify-content: space-between;
-    padding-top: 0.85rem;
-    border-top: 1px solid var(--ink-10);
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-50);
-  }
-
-  .section-block {
-    margin-top: clamp(3.8rem, 7vw, 5.75rem);
-  }
-
-  .section-intro {
-    margin-bottom: 1.75rem;
-  }
-
-  .section-title {
-    font-size: clamp(1.75rem, 3.2vw, 2.35rem);
-    margin: 0.25rem 0 0;
-  }
-
-  /* RouteExplorer Island */
-  .explorer-head {
+  .hero-bottom-bar {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 1.2rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .explorer-title {
-    margin: 0.2rem 0 0;
-    font-size: clamp(1.6rem, 3vw, 2.15rem);
-  }
-
-  .filter-bar {
-    display: inline-flex;
-    flex-wrap: wrap;
-    gap: 0.25rem;
-    padding: 0.28rem;
-    border-radius: 999px;
-  }
-
-  .filter-btn {
-    position: relative;
-    border: 0;
-    background: transparent;
-    color: var(--ink-70);
-    padding: 0.45rem 0.9rem;
-    border-radius: 999px;
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: color 0.2s var(--ease-craft);
-  }
-
-  .filter-btn.is-active {
-    color: var(--paper);
-  }
-
-  .filter-pill-bg {
-    position: absolute;
-    inset: 0;
-    border-radius: 999px;
-    background: var(--ink);
-    z-index: 0;
-  }
-
-  .filter-label {
-    position: relative;
-    z-index: 1;
-  }
-
-  .explorer-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    gap: 1.25rem;
-    align-items: stretch;
-  }
-
-  .spot-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.7rem;
-  }
-
-  .spot-row {
-    width: 100%;
-    text-align: left;
-    border-radius: 0.95rem;
-    padding: 1rem 1.15rem;
-    display: flex;
-    align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    cursor: pointer;
-    color: inherit;
-    transition: border-color 0.22s var(--ease-craft), transform 0.22s var(--ease-craft);
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--fg-12);
   }
 
-  .spot-row:hover {
-    border-color: var(--ink-50);
-    transform: translateX(2px);
+  /* Statement Band */
+  .statement-band {
+    padding-block: clamp(4.5rem, 9vw, 8rem);
+    border-bottom: 1px solid var(--fg-12);
   }
 
-  .spot-row.is-selected {
-    border-color: var(--accent);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.5),
-      0 14px 32px -20px rgba(216, 52, 26, 0.42);
+  .statement-inner {
+    max-width: 62rem;
   }
 
-  .spot-row-left {
-    display: flex;
-    align-items: center;
-    gap: 0.95rem;
+  .statement-copy {
+    margin: 1.1rem 0 0;
+    font-size: clamp(1.8rem, 4.1vw, 3.35rem);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: var(--fg);
   }
 
-  .spot-idx {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    color: var(--accent);
+  /* Section Bands */
+  .section-band {
+    padding-top: clamp(4rem, 7vw, 6.5rem);
+    scroll-margin-top: 4.5rem;
   }
 
-  .spot-name {
-    font-weight: 600;
-    font-size: 1.05rem;
-  }
-
-  .spot-region {
-    font-size: 0.83rem;
-    color: var(--ink-50);
-  }
-
-  .spot-row-right {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    color: var(--ink-50);
-  }
-
-  .spot-arrow {
-    color: var(--accent);
-  }
-
-  .preview-card {
-    border-radius: 1.15rem;
-    padding: 1.55rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 1.1rem;
-  }
-
-  .preview-top {
+  .band-header {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 0.5rem;
+    gap: 1rem;
+    padding-bottom: 1.15rem;
+    margin-bottom: 1.75rem;
+    border-bottom: 1px solid var(--fg-12);
   }
 
-  .coord-tag {
+  /* DestinationDeck */
+  .deck-shell {
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+  }
+
+  .deck-head {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--fg-12);
+  }
+
+  .deck-counter {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
     font-family: var(--font-mono);
-    font-size: 0.68rem;
-    color: var(--ink-50);
+    font-size: 1.35rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
   }
 
-  .preview-heading {
-    font-size: clamp(2.1rem, 4vw, 2.8rem);
-    line-height: 1;
+  .counter-prefix {
+    color: var(--fg-50);
+  }
+
+  .deck-bars {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .bar-btn {
+    border: 0;
+    background: transparent;
+    color: var(--fg-50);
+    text-align: left;
+    padding: 0.25rem 0;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    transition: color 0.2s var(--ease-precision);
+  }
+
+  .bar-btn:hover,
+  .bar-btn.is-active {
+    color: var(--fg);
+  }
+
+  .bar-num {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+  }
+
+  .bar-btn.is-active .bar-num {
+    color: var(--accent);
+  }
+
+  .bar-name {
+    font-size: 0.82rem;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .bar-track {
+    position: relative;
+    height: 2px;
+    width: 100%;
+    background: var(--fg-12);
+  }
+
+  .bar-fill {
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+  }
+
+  .deck-body {
+    padding-top: 2rem;
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: clamp(1.75rem, 4vw, 3.25rem);
+  }
+
+  .deck-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .deck-title {
     margin: 0;
+    font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
   }
 
-  .preview-tagline {
-    margin: 0;
-    font-size: 1.02rem;
-    color: var(--ink-70);
+  .deck-tagline {
+    margin: 0.75rem 0 0;
+    font-size: 1.1rem;
+    color: var(--fg);
   }
 
-  .preview-specs {
+  .deck-summary {
+    margin: 0.85rem 0 0;
+    color: var(--fg-75);
+    font-size: 0.96rem;
+  }
+
+  .deck-specs {
+    margin-top: 1.8rem;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.75rem;
-    padding-block: 0.95rem;
-    border-block: 1px solid var(--ink-10);
+    border-top: 1px solid var(--fg-12);
+    border-bottom: 1px solid var(--fg-12);
   }
 
-  .preview-specs strong {
+  .spec-cell {
+    padding: 0.95rem 0.75rem 0.95rem 0;
+  }
+
+  .spec-cell + .spec-cell {
+    padding-left: 0.95rem;
+    border-left: 1px solid var(--fg-12);
+  }
+
+  .spec-cell strong {
     display: block;
-    margin-top: 0.2rem;
-    font-size: 0.92rem;
-    font-weight: 600;
+    margin-top: 0.25rem;
+    font-size: 0.95rem;
+    font-weight: 500;
   }
 
-  .preview-note {
-    margin: 0;
+  .deck-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.4rem;
+  }
+
+  .profile-box {
+    border: 1px solid var(--fg-12);
+    background: rgba(12, 13, 12, 0.45);
+    padding: 0.95rem 1.1rem;
+  }
+
+  .profile-head {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+  }
+
+  .profile-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .deck-lists {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 1.25rem;
+  }
+
+  .deck-lists ul {
+    margin: 0.55rem 0 0;
+    padding-left: 1rem;
     font-size: 0.9rem;
-    color: var(--ink-70);
-    line-height: 1.55;
+    color: var(--fg-75);
   }
 
-  .note-badge {
-    display: inline-block;
-    margin-right: 0.5rem;
+  .deck-lists li + li {
+    margin-top: 0.4rem;
+  }
+
+  .deck-note {
+    border-left: 1px solid var(--accent-35);
+    padding-left: 1rem;
+  }
+
+  .deck-note p {
+    margin: 0.5rem 0 0;
+    font-size: 0.88rem;
+    color: var(--fg-75);
+  }
+
+  .deck-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1rem;
+    border-top: 1px solid var(--fg-12);
+  }
+
+  .step-btn {
+    background: transparent;
+    border: 1px solid var(--fg-24);
+    color: var(--fg);
+    padding: 0.45rem 0.9rem;
+    border-radius: 2px;
     font-family: var(--font-mono);
-    font-size: 0.66rem;
+    font-size: 0.7rem;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--accent);
-    background: var(--accent-soft);
-    padding: 0.14rem 0.45rem;
-    border-radius: 0.35rem;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
   }
 
-  .preview-jump {
-    align-self: flex-start;
+  .step-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .step-link {
     font-family: var(--font-mono);
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     text-transform: uppercase;
     letter-spacing: 0.1em;
     text-decoration: none;
-    border-bottom: 1.5px solid var(--accent);
-    padding-bottom: 2px;
+    color: var(--accent);
   }
 
-  /* Detailed Spot Articles */
-  .spots-stack {
+  /* Complete Spec Index */
+  .stops-table {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
   }
 
-  .spot-article {
-    border-radius: 1.25rem;
-    padding: clamp(1.35rem, 3.2vw, 2.2rem);
-    scroll-margin-top: 5.5rem;
+  .stop-row {
+    display: grid;
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    padding-block: clamp(2.25rem, 4.5vw, 3.5rem);
+    border-bottom: 1px solid var(--fg-12);
+    scroll-margin-top: 4.5rem;
   }
 
-  .spot-article-head {
+  .stop-id-row {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1rem;
-    padding-bottom: 1.1rem;
-    border-bottom: 1px solid var(--ink-10);
+    gap: 0.9rem;
+    margin-bottom: 0.6rem;
   }
 
-  .spot-article-title {
-    margin: 0.25rem 0 0;
-    font-size: clamp(2rem, 4.2vw, 2.9rem);
-    line-height: 1.02;
+  .stop-name {
+    margin: 0;
+    font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
   }
 
-  .spot-badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
+  .stop-region {
+    margin: 0.35rem 0 0;
+    font-size: 0.92rem;
+    color: var(--fg-50);
   }
 
-  .badge-item {
-    border-radius: 999px;
-    padding: 0.3rem 0.72rem;
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--ink-70);
+  .stop-kv {
+    margin-top: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--fg-12);
   }
 
-  .spot-summary {
-    margin: 1.2rem 0 1.45rem;
+  .stop-kv span:last-child {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.88rem;
+  }
+
+  .stop-summary {
+    margin: 0 0 1.5rem;
     font-size: 1.02rem;
-    color: var(--ink-70);
-    max-width: 58rem;
+    color: var(--fg-75);
   }
 
-  .spot-columns {
+  .stop-details-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem;
   }
 
-  .subheading {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin: 0 0 0.7rem;
-    font-size: 0.98rem;
-    font-weight: 600;
+  .detail-head {
+    margin: 0 0 0.65rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--fg);
   }
 
-  .subheading .dot {
-    width: 0.42rem;
-    height: 0.42rem;
-    border-radius: 999px;
-    background: var(--accent);
-    flex-shrink: 0;
-  }
-
-  .clean-list {
+  .detail-list {
     margin: 0;
-    padding-left: 1.15rem;
-    color: var(--ink-70);
-    font-size: 0.95rem;
+    padding-left: 1.05rem;
+    font-size: 0.92rem;
+    color: var(--fg-75);
   }
 
-  .clean-list li + li {
+  .detail-list li + li {
     margin-top: 0.45rem;
   }
 
-  .insider-strip {
-    margin-top: 1.4rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--ink-10);
+  .stop-note {
+    margin-top: 1.5rem;
+    padding: 0.95rem 1.15rem;
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 0.75rem;
+    gap: 0.85rem;
   }
 
-  .insider-strip p {
+  .stop-note p {
     margin: 0;
-    font-size: 0.92rem;
-    color: var(--ink-70);
+    font-size: 0.9rem;
+    color: var(--fg-75);
   }
 
-  /* Planner + Tips */
-  .planner-grid {
+  /* Pacing & Logistics */
+  .logistics-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
     gap: 1.25rem;
     align-items: start;
   }
 
-  .itinerary-box {
-    border-radius: 1.2rem;
+  .pacing-box {
     padding: 1.5rem;
   }
 
-  .itinerary-head {
+  .pacing-head {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 1rem;
-    margin-bottom: 1.25rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid var(--fg-12);
   }
 
-  .itinerary-title {
-    margin: 0.2rem 0 0;
+  .pacing-title {
+    margin: 0.25rem 0 0;
     font-size: 1.35rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
   }
 
-  .itinerary-list {
+  .mode-switch {
+    display: inline-flex;
+    border: 1px solid var(--fg-24);
+    border-radius: 2px;
+    padding: 2px;
+  }
+
+  .mode-btn {
+    position: relative;
+    border: 0;
+    background: transparent;
+    color: var(--fg-50);
+    padding: 0.4rem 0.85rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+  }
+
+  .mode-btn.is-active {
+    color: var(--bg);
+  }
+
+  .mode-bg {
+    position: absolute;
+    inset: 0;
+    background: var(--fg);
+    z-index: 0;
+  }
+
+  .mode-text {
+    position: relative;
+    z-index: 1;
+  }
+
+  .pacing-list {
     list-style: none;
     margin: 0;
     padding: 0;
   }
 
-  .itinerary-row {
+  .pacing-row {
     display: grid;
     grid-template-columns: 4.5rem 1fr;
-    gap: 0.9rem;
-    padding-block: 0.9rem;
-    border-top: 1px solid var(--ink-10);
+    gap: 1rem;
+    padding-block: 0.95rem;
+    border-bottom: 1px solid var(--fg-12);
   }
 
-  .itinerary-day {
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--accent);
-    padding-top: 0.18rem;
+  .pacing-row:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
   }
 
-  .itinerary-top-row {
+  .pacing-top {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 0.4rem;
+    gap: 0.5rem;
   }
 
-  .itinerary-route {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    color: var(--ink-50);
+  .pacing-top strong {
+    font-weight: 500;
   }
 
-  .itinerary-body p {
-    margin: 0.25rem 0 0;
-    font-size: 0.92rem;
-    color: var(--ink-70);
+  .pacing-main p {
+    margin: 0.3rem 0 0;
+    font-size: 0.9rem;
+    color: var(--fg-75);
   }
 
-  .tips-stack {
+  .logistics-specs {
     display: flex;
     flex-direction: column;
-    gap: 0.95rem;
+    gap: 1rem;
   }
 
-  .tip-card {
-    border-radius: 1.05rem;
-    padding: 1.2rem 1.3rem;
+  .spec-panel {
+    padding: 1.25rem 1.35rem;
   }
 
-  .tip-card h3 {
-    margin: 0.25rem 0 0.4rem;
-    font-size: 1.06rem;
+  .spec-panel h3 {
+    margin: 0.35rem 0 0.45rem;
+    font-size: 1.08rem;
+    font-weight: 500;
   }
 
-  .tip-card p {
+  .spec-panel p {
     margin: 0;
     font-size: 0.9rem;
-    color: var(--ink-70);
+    color: var(--fg-75);
   }
 
-  .cta-banner {
-    border-radius: 1.25rem;
-    padding: clamp(1.5rem, 3.5vw, 2.35rem);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
+  .inline-cta {
+    display: inline-block;
+    margin-top: 0.9rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    color: var(--accent);
   }
 
-  .cta-title {
-    margin: 0.25rem 0 0.4rem;
-    font-size: clamp(1.9rem, 3.6vw, 2.65rem);
-    line-height: 1.05;
+  @media (max-width: 980px) {
+    .hero-grid,
+    .deck-body,
+    .stop-row,
+    .logistics-grid {
+      grid-template-columns: 1fr;
+    }
+    .deck-head {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    .deck-bars {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
-  .cta-sub {
-    margin: 0;
-    max-width: 36rem;
-    color: var(--ink-70);
-  }
-
-  @media (max-width: 900px) {
-    .hero,
-    .explorer-grid,
-    .planner-grid,
-    .spot-columns {
+  @media (max-width: 640px) {
+    .deck-lists,
+    .stop-details-grid {
       grid-template-columns: 1fr;
     }
   }

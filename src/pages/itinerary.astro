@@ -5,44 +5,41 @@ import { fiveDayRoute, sevenDayRoute } from "../data/keralaSpots";
 ---
 
 <BaseLayout
-  title="7-Day Kerala Circuit Itinerary & Packing Checklist — kerala.05"
-  description="Complete 5-day and 7-day Kerala travel itinerary linking Fort Kochi, Wayanad, Munnar, Alleppey, and Varkala."
+  title="7-Day Kerala Circuit Itinerary — KERALA // 05"
+  description="Complete 5-day and 7-day Kerala travel circuit linking Fort Kochi, Wayanad, Munnar, Alleppey, and Varkala."
   currentPath="/itinerary"
 >
-  <section class="container-editorial it-hero">
-    <span class="mono-kicker">Companion Route · Internal Planning Page</span>
-    <h1 class="editorial-serif it-title">
-      Kerala in <em>5 or 7 Days</em>
-    </h1>
+  <section class="frame it-header">
+    <span class="mono-label accent">COMPANION ROUTE · INTERNAL PLANNING PAGE</span>
+    <h1 class="it-title">Kerala Circuit in 5 or 7 Days</h1>
     <p class="it-lead">
-      A realistic north-to-south circuit built around open-jaw airports (Kochi or Kozhikode in,
-      Trivandrum out) so you spend your mornings in tea hills and backwaters instead of highway
-      traffic.
+      A linear north-to-south progression paired with open-jaw flights (COK or CCJ arrival, TRV
+      departure) so transit never eats your daylight.
     </p>
-    <a href="/" class="editorial-link mono-kicker">← Back to Top 5 Spots Guide</a>
+    <a href="/" class="arch-btn ghost">← Back to Field Guide</a>
   </section>
 
-  <section class="container-editorial it-main">
+  <section class="frame it-content">
     <ItineraryToggle client:load fiveDay={fiveDayRoute} sevenDay={sevenDayRoute} />
 
-    <div class="checklist-grid">
-      <div class="glass-panel check-card">
-        <span class="mono-kicker accent-text">Booking Lead Times</span>
-        <h2 class="display-sans">Lock These First</h2>
-        <ul class="clean-list">
-          <li><strong>Eravikulam National Park:</strong> Book timed slots online 2–3 days ahead.</li>
-          <li><strong>Chembra Peak (Wayanad):</strong> Daily footfall capped; reach Meppady before 7:30 AM.</li>
-          <li><strong>Alleppey Shikara / Houseboat:</strong> Reserve morning wooden canoes for quieter canals.</li>
+    <div class="it-grid">
+      <div class="glass-surface it-card">
+        <span class="mono-label accent">01 · PERMIT WINDOWS</span>
+        <h2>Lock These Ahead</h2>
+        <ul class="detail-list">
+          <li><strong>Eravikulam National Park:</strong> Reserve timed entry online 48 hours prior.</li>
+          <li><strong>Chembra Peak (Wayanad):</strong> Daily limit capped; reach Meppady before 7:30 AM.</li>
+          <li><strong>Alleppey Canals:</strong> Morning wooden shikaras access quiet village waterways.</li>
         </ul>
       </div>
 
-      <div class="glass-panel check-card">
-        <span class="mono-kicker accent-text">Essential Packing</span>
-        <h2 class="display-sans">Hills + Coast Kit</h2>
-        <ul class="clean-list">
-          <li>Breathable linen or cotton for Kochi, Alleppey, and Varkala cliffs.</li>
-          <li>One light fleece or windbreaker for 10–14°C Munnar dawns.</li>
-          <li>Grippy walking shoes for tea slopes, Edakkal stairs, and wet monsoon stone.</li>
+      <div class="glass-surface it-card">
+        <span class="mono-label accent">02 · FIELD KIT</span>
+        <h2>Hills + Coast Layers</h2>
+        <ul class="detail-list">
+          <li>Breathable cotton or linen for Kochi, Varkala, and Vembanad daytime heat.</li>
+          <li>One packable fleece for 10–14°C Munnar and Kolukkumalai sunrises.</li>
+          <li>Grippy trail footwear for tea-ridge paths and Edakkal Cave stone stairs.</li>
         </ul>
       </div>
     </div>
@@ -50,53 +47,50 @@ import { fiveDayRoute, sevenDayRoute } from "../data/keralaSpots";
 </BaseLayout>
 
 <style>
-  .it-hero {
-    padding-top: clamp(2.5rem, 6vw, 4.25rem);
-    max-width: 52rem;
-    margin-inline: auto;
+  .it-header {
+    padding-top: clamp(3rem, 6vw, 5rem);
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--fg-12);
   }
 
   .it-title {
-    margin: 0.45rem 0 1rem;
-    font-size: clamp(2.6rem, 6vw, 4.4rem);
+    margin: 0.65rem 0 1rem;
+    font-size: clamp(2.4rem, 5.6vw, 4.75rem);
+    font-weight: 500;
     line-height: 0.98;
-  }
-
-  .it-title em {
-    font-style: italic;
-    color: var(--accent);
+    letter-spacing: -0.04em;
   }
 
   .it-lead {
-    margin: 0 0 1.4rem;
-    color: var(--ink-70);
+    margin: 0 0 1.6rem;
+    max-width: 44rem;
+    color: var(--fg-75);
     font-size: 1.05rem;
   }
 
-  .it-main {
-    margin-top: 2.5rem;
-    max-width: 58rem;
+  .it-content {
+    padding-top: 2.5rem;
   }
 
-  .checklist-grid {
-    margin-top: 1.4rem;
+  .it-grid {
+    margin-top: 1.25rem;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.25rem;
   }
 
-  .check-card {
-    border-radius: 1.15rem;
-    padding: 1.45rem;
+  .it-card {
+    padding: 1.5rem;
   }
 
-  .check-card h2 {
-    margin: 0.25rem 0 0.85rem;
+  .it-card h2 {
+    margin: 0.35rem 0 0.85rem;
     font-size: 1.25rem;
+    font-weight: 500;
   }
 
   @media (max-width: 760px) {
-    .checklist-grid {
+    .it-grid {
       grid-template-columns: 1fr;
     }
   }
