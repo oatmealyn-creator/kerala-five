@@ -44,6 +44,11 @@ export default function RouteScrubber({ fiveDay, sevenDay }: Props) {
       ? "M 146 66 Q 184 36, 222 38 T 298 74 T 378 52"
       : "M 56 44 Q 100 72, 146 66 Q 184 36, 222 38 T 298 74 T 378 52";
 
+  const selectPin = (pinId: string) => {
+    const matchIdx = days.findIndex((d) => pinForDay(d) === pinId);
+    if (matchIdx !== -1) setActiveIdx(matchIdx);
+  };
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="scrubber-shell glass-panel">
@@ -82,7 +87,6 @@ export default function RouteScrubber({ fiveDay, sevenDay }: Props) {
           </div>
         </div>
 
-        {/* Horizontal Day Pills */}
         <div className="day-pills" role="tablist" aria-label="Select route day">
           {days.map((d, i) => {
             const active = i === activeIdx;
@@ -109,7 +113,6 @@ export default function RouteScrubber({ fiveDay, sevenDay }: Props) {
           })}
         </div>
 
-        {/* Sleek Horizontal Route SVG + Active Day Summary */}
         <div className="scrubber-body">
           <svg viewBox="0 0 434 106" className="route-svg" aria-label="Kerala route diagram">
             <line x1="24" y1="90" x2="410" y2="90" stroke="currentColor" strokeOpacity="0.14" />
@@ -128,7 +131,11 @@ export default function RouteScrubber({ fiveDay, sevenDay }: Props) {
             {PINS.filter((p) => mode === "7" || p.id !== "wayanad").map((pin) => {
               const selected = pin.id === activePinId;
               return (
-                <g key={pin.id}>
+                <g
+                  key={pin.id}
+                  onClick={() => selectPin(pin.id)}
+                  style={{ cursor: "pointer" }}
+                >
                   {selected && (
                     <motion.circle
                       cx={pin.x}
@@ -142,6 +149,7 @@ export default function RouteScrubber({ fiveDay, sevenDay }: Props) {
                       transition={{ duration: 1.5, repeat: Infinity }}
                     />
                   )}
+                  <circle cx={pin.x} cy={pin.y} r="14" fill="transparent" />
                   <circle
                     cx={pin.x}
                     cy={pin.y}
@@ -153,7 +161,7 @@ export default function RouteScrubber({ fiveDay, sevenDay }: Props) {
                     y={pin.y - 11}
                     textAnchor="middle"
                     fill="currentColor"
-                    opacity={selected ? 1 : 0.52}
+                    opacity={selected ? 1 : 0.55}
                     fontSize="9.5"
                     fontFamily="Geist Mono, monospace"
                   >

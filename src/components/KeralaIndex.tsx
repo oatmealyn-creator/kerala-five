@@ -9,14 +9,19 @@ interface Props {
 }
 
 export default function KeralaIndex({ spots }: Props) {
+  const [view, setView] = useState<"index" | "gallery">("index");
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [tab, setTab] = useState<"highlights" | "transit">("highlights");
 
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
+  const tiltX = useMotionValue(0);
+  const tiltY = useMotionValue(0);
   const smoothX = useSpring(pointerX, { stiffness: 360, damping: 32 });
   const smoothY = useSpring(pointerY, { stiffness: 360, damping: 32 });
+  const smoothTiltX = useSpring(tiltX, { stiffness: 260, damping: 24 });
+  const smoothTiltY = useSpring(tiltY, { stiffness: 260, damping: 24 });
 
   const hoveredSpot = spots.find((s) => s.id === hoveredId) ?? null;
   const openSpot = openIndex !== null ? spots[openIndex] ?? null : null;
@@ -43,13 +48,17 @@ export default function KeralaIndex({ spots }: Props) {
   }, [openIndex, spots.length]);
 
   const onStageMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const x = Math.min(e.clientX + 24, window.innerWidth - 340);
-    const y = Math.max(84, Math.min(e.clientY - 120, window.innerHeight - 280));
+    const x = Math.min(e.clientX + 28, window.innerWidth - 360);
+    const y = Math.max(76, Math.min(e.clientY - 140, window.innerHeight - 330));
     pointerX.set(x);
     pointerY.set(y);
+    const nx = e.clientX / Math.max(1, window.innerWidth) - 0.5;
+    const ny = e.clientY / Math.max(1, window.innerHeight) - 0.5;
+    tiltY.set(nx * 8);
+    tiltX.set(-ny * 6);
   };
 
-  const onRowMove = (e: React.MouseEvent<HTMLButtonElement>) => {
+  const onSpotlightMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     e.currentTarget.style.setProperty("--mx", `${e.clientX - rect.left}px`);
     e.currentTarget.style.setProperty("--my", `${e.clientY - rect.top}px`);
@@ -58,63 +67,134 @@ export default function KeralaIndex({ spots }: Props) {
   return (
     <MotionConfig reducedMotion="user">
       <div className="kindex-wrap" onMouseMove={onStageMove} onMouseLeave={() => setHoveredId(null)}>
-        <div className="kindex-list">
-          {spots.map((spot, idx) => {
-            const isActive = hoveredId === spot.id;
-            const isDimmed = hoveredId !== null && !isActive;
-
-            return (
-              <motion.button
-                key={spot.id}
-                type="button"
-                onClick={() => openModal(idx)}
-                onMouseEnter={() => setHoveredId(spot.id)}
-                onFocus={() => setHoveredId(spot.id)}
-                onBlur={() => setHoveredId(null)}
-                onMouseMove={onRowMove}
-                animate={{ opacity: isDimmed ? 0.28 : 1, x: isActive ? 10 : 0 }}
-                transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-                className={`kindex-row spotlight-surface ${isActive ? "is-active" : ""}`}
-              >
-                <div className="krow-left">
-                  <span className="mono accent">{spot.index}</span>
-                  <span className="serif krow-title">{spot.name}</span>
-                </div>
-
-                <div className="krow-right">
-                  <span className="mono krow-cat">{spot.categoryLabel}</span>
-                  <span className="mono krow-elev">{spot.elevation}</span>
-                  <span className="mono accent krow-arrow" aria-hidden="true">
-                    ↗
-                  </span>
-                </div>
-              </motion.button>
-            );
-          })}
+        <div className="index-mode-bar">
+          <span className="mono accent">I. FIVE ESSENTIAL COORDINATES</span>
+          <div className="view-switch" role="tablist" aria-label="Display mode">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={view === "index"}
+              onClick={() => setView("index")}
+              className={`dtab ${view === "index" ? "is-active" : ""}`}
+            >
+              Index
+            </button>
+            <span className="mono" aria-hidden="true">/</span>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={view === "gallery"}
+              onClick={() => setView("gallery")}
+              className={`dtab ${view === "gallery" ? "is-active" : ""}`}
+            >
+              Gallery
+            </button>
+          </div>
         </div>
 
-        {/* Floating cursor-tracked preview lens (desktop) */}
-        <AnimatePresence>
-          {hoveredSpot && openSpot === null && (
-            <motion.aside
-              key={hoveredSpot.id}
-              initial={{ opacity: 0, scale: 0.94 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.94 }}
-              transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-              style={{ x: smoothX, y: smoothY }}
-              className="hover-lens glass-panel"
-              aria-hidden="true"
+        <AnimatePresence mode="wait">
+          {view === "index" ? (
+            <motion.div
+              key="index"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.24 }}
+              className="kindex-list"
             >
-              <div className="lens-head">
-                <span className="mono accent">
-                  {hoveredSpot.index} · {hoveredSpot.bestWindow}
-                </span>
-                <span className="mono">{hoveredSpot.coordinates}</span>
-              </div>
-              <SpotVignette id={hoveredSpot.id} />
-              <p className="lens-tagline">{hoveredSpot.tagline}</p>
-            </motion.aside>
+              {spots.map((spot, idx) => {
+                const isActive = hoveredId === spot.id;
+                const isDimmed = hoveredId !== null && !isActive;
+
+                return (
+                  <motion.button
+                    key={spot.id}
+                    type="button"
+                    onClick={() => openModal(idx)}
+                    onMouseEnter={() => setHoveredId(spot.id)}
+                    onFocus={() => setHoveredId(spot.id)}
+                    onBlur={() => setHoveredId(null)}
+                    onMouseMove={onSpotlightMove}
+                    animate={{ opacity: isDimmed ? 0.28 : 1, x: isActive ? 12 : 0 }}
+                    transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                    className={`kindex-row spotlight-surface ${isActive ? "is-active" : ""}`}
+                  >
+                    <div className="krow-left">
+                      <span className="mono accent">{spot.index}</span>
+                      <span className="serif krow-title">{spot.name}</span>
+                    </div>
+
+                    <div className="krow-right">
+                      <span className="mono krow-cat">{spot.categoryLabel}</span>
+                      <span className="mono krow-elev">{spot.elevation}</span>
+                      <span className="mono accent" aria-hidden="true">↗</span>
+                    </div>
+                  </motion.button>
+                );
+              })}
+
+              {/* Floating cursor-tracked engraving preview */}
+              <AnimatePresence>
+                {hoveredSpot && openSpot === null && (
+                  <motion.aside
+                    key={hoveredSpot.id}
+                    initial={{ opacity: 0, scale: 0.92 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.92 }}
+                    transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                    style={{
+                      x: smoothX,
+                      y: smoothY,
+                      rotateX: smoothTiltX,
+                      rotateY: smoothTiltY,
+                      transformPerspective: 900
+                    }}
+                    className="hover-lens glass-panel"
+                    aria-hidden="true"
+                  >
+                    <div className="lens-head">
+                      <span className="mono accent">
+                        {hoveredSpot.index} · {hoveredSpot.bestWindow}
+                      </span>
+                      <span className="mono">{hoveredSpot.coordinates}</span>
+                    </div>
+                    <SpotVignette id={hoveredSpot.id} alt="" />
+                    <p className="lens-tagline">{hoveredSpot.tagline}</p>
+                  </motion.aside>
+                )}
+              </AnimatePresence>
+            </motion.div>
+          ) : (
+            <motion.div
+              key="gallery"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              className="gallery-grid"
+            >
+              {spots.map((spot, idx) => (
+                <motion.button
+                  key={spot.id}
+                  type="button"
+                  onClick={() => openModal(idx)}
+                  onMouseMove={onSpotlightMove}
+                  whileHover={{ y: -4 }}
+                  transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                  className="gallery-card glass-panel spotlight-surface"
+                >
+                  <div className="gcard-meta">
+                    <span className="mono accent">
+                      {spot.index} · {spot.categoryLabel}
+                    </span>
+                    <span className="mono">{spot.elevation}</span>
+                  </div>
+                  <SpotVignette id={spot.id} alt={spot.name} />
+                  <h3 className="serif gcard-title">{spot.name}</h3>
+                  <p className="gcard-sub">{spot.tagline}</p>
+                </motion.button>
+              ))}
+            </motion.div>
           )}
         </AnimatePresence>
 
@@ -160,7 +240,7 @@ export default function KeralaIndex({ spots }: Props) {
                     <p className="sheet-summary">{openSpot.summary}</p>
                   </div>
                   <div className="sheet-svg-wrap">
-                    <SpotVignette id={openSpot.id} />
+                    <SpotVignette id={openSpot.id} alt={openSpot.name} />
                   </div>
                 </div>
 
