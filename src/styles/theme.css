@@ -22,8 +22,8 @@
   --fg-25: color-mix(in srgb, var(--fg) 22%, transparent);
   --fg-12: color-mix(in srgb, var(--fg) 13%, transparent);
   --fg-05: color-mix(in srgb, var(--fg) 5%, transparent);
-  --glass: color-mix(in srgb, var(--bg) 76%, transparent);
-  --glass-card: color-mix(in srgb, var(--fg) 4%, var(--bg) 86%);
+  --glass: color-mix(in srgb, var(--bg) 88%, transparent);
+  --glass-card: color-mix(in srgb, var(--fg) 4%, var(--bg) 96%);
   --accent-soft: color-mix(in srgb, var(--accent) 18%, transparent);
 
   --font-serif: "Newsreader", Georgia, serif;
@@ -47,11 +47,9 @@ html[data-theme="kasavu"] {
 }
 
 html {
-  scroll-behavior: smooth;
   background: var(--bg);
   color: var(--fg);
   -webkit-text-size-adjust: 100%;
-  transition: background-color 0.45s var(--ease-liquid), color 0.45s var(--ease-liquid);
 }
 
 body {
@@ -100,7 +98,7 @@ a {
   width: 100%;
   max-width: 80rem;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 3.25rem);
+  padding-inline: clamp(1rem, 4vw, 3.25rem);
 }
 
 .mono {
@@ -124,45 +122,21 @@ a {
 
 .accent-badge {
   display: inline-block;
-  padding: 0.2rem 0.55rem;
+  padding: 0.22rem 0.6rem;
   border-radius: 999px;
   background: var(--c-emerald);
   color: var(--c-gold);
   border: 1px solid rgba(229, 169, 59, 0.35);
 }
 
+/* Lightweight elevated surface (zero scroll-blocking backdrop-filter blur on scrollable cards) */
 .glass-panel {
   background: var(--glass-card);
-  backdrop-filter: blur(24px) saturate(1.2);
-  -webkit-backdrop-filter: blur(24px) saturate(1.2);
   border: 1px solid var(--fg-12);
   border-radius: 14px;
   box-shadow:
     inset 0 1px 0 var(--fg-05),
-    0 24px 54px -26px rgba(0, 0, 0, 0.42);
-}
-
-.spotlight-surface {
-  position: relative;
-  overflow: hidden;
-}
-
-.spotlight-surface::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(
-    320px circle at var(--mx, 50%) var(--my, 50%),
-    color-mix(in srgb, var(--accent) 14%, transparent),
-    transparent 70%
-  );
-  opacity: 0;
-  transition: opacity 0.35s var(--ease-liquid);
-}
-
-.spotlight-surface:hover::before {
-  opacity: 1;
+    0 18px 40px -24px rgba(0, 0, 0, 0.35);
 }
 
 /* Polarity flip band */
@@ -174,8 +148,8 @@ a {
   --fg-25: color-mix(in srgb, var(--fg) 22%, transparent);
   --fg-12: color-mix(in srgb, var(--fg) 13%, transparent);
   --fg-05: color-mix(in srgb, var(--fg) 5%, transparent);
-  --glass: color-mix(in srgb, var(--bg) 82%, transparent);
-  --glass-card: color-mix(in srgb, var(--fg) 3%, var(--bg) 88%);
+  --glass: color-mix(in srgb, var(--bg) 90%, transparent);
+  --glass-card: color-mix(in srgb, var(--fg) 3%, var(--bg) 97%);
   background: var(--bg);
   color: var(--fg);
 }
@@ -188,13 +162,13 @@ html[data-theme="kasavu"] .band-contrast {
   --fg-25: color-mix(in srgb, var(--fg) 22%, transparent);
   --fg-12: color-mix(in srgb, var(--fg) 13%, transparent);
   --fg-05: color-mix(in srgb, var(--fg) 5%, transparent);
-  --glass: color-mix(in srgb, var(--bg) 82%, transparent);
-  --glass-card: color-mix(in srgb, var(--fg) 4%, var(--bg) 86%);
+  --glass: color-mix(in srgb, var(--bg) 88%, transparent);
+  --glass-card: color-mix(in srgb, var(--fg) 4%, var(--bg) 96%);
 }
 
-/* Shared Interactive Route Scrubber (works identically on / and /itinerary) */
+/* Shared Interactive Route Scrubber */
 .scrubber-shell {
-  padding: clamp(1.4rem, 3.2vw, 2.4rem);
+  padding: clamp(1.2rem, 3.2vw, 2.4rem);
 }
 
 .scrubber-top {
@@ -203,13 +177,13 @@ html[data-theme="kasavu"] .band-contrast {
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  padding-bottom: 1.25rem;
+  padding-bottom: 1.15rem;
   border-bottom: 1px solid var(--fg-12);
 }
 
 .scrubber-title {
   margin: 0.45rem 0 0;
-  font-size: clamp(1.65rem, 3vw, 2.3rem);
+  font-size: clamp(1.5rem, 3vw, 2.3rem);
 }
 
 .scrubber-controls {
@@ -224,7 +198,8 @@ html[data-theme="kasavu"] .band-contrast {
   border: 1px solid var(--fg-25);
   color: var(--fg);
   border-radius: 999px;
-  padding: 0.42rem 0.95rem;
+  padding: 0.48rem 1rem;
+  min-height: 40px;
   font-family: var(--font-mono);
   font-size: 0.7rem;
   letter-spacing: 0.08em;
@@ -253,7 +228,8 @@ html[data-theme="kasavu"] .band-contrast {
   border: 0;
   background: transparent;
   color: var(--fg-55);
-  padding: 0.36rem 0.95rem;
+  padding: 0.42rem 0.95rem;
+  min-height: 36px;
   border-radius: 999px;
   font-family: var(--font-mono);
   font-size: 0.7rem;
@@ -282,8 +258,8 @@ html[data-theme="kasavu"] .band-contrast {
 .day-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem;
-  margin-top: 1.35rem;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
 }
 
 .day-pill {
@@ -292,7 +268,8 @@ html[data-theme="kasavu"] .band-contrast {
   border: 1px solid var(--fg-25);
   border-radius: 999px;
   color: var(--fg-55);
-  padding: 0.44rem 1rem;
+  padding: 0.46rem 0.95rem;
+  min-height: 38px;
   font-family: var(--font-mono);
   font-size: 0.7rem;
   letter-spacing: 0.08em;
@@ -326,10 +303,10 @@ html[data-theme="kasavu"] .band-contrast {
 }
 
 .scrubber-body {
-  margin-top: 1.6rem;
+  margin-top: 1.5rem;
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-  gap: 2rem;
+  gap: 1.75rem;
   align-items: center;
 }
 
@@ -354,7 +331,7 @@ html[data-theme="kasavu"] .band-contrast {
 
 .readout-title {
   margin: 0.55rem 0 0.5rem;
-  font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+  font-size: clamp(1.5rem, 2.8vw, 2.15rem);
   line-height: 1.08;
 }
 
@@ -367,18 +344,24 @@ html[data-theme="kasavu"] .band-contrast {
 @media (max-width: 900px) {
   .scrubber-body {
     grid-template-columns: 1fr;
+    gap: 1.25rem;
   }
   .day-readout {
     padding-left: 0;
-    padding-top: 1.15rem;
+    padding-top: 1.1rem;
     border-left: 0;
     border-top: 1px solid var(--fg-12);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-    transition: none;
+@media (max-width: 640px) {
+  .day-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.35rem;
+    -webkit-overflow-scrolling: touch;
+  }
+  .day-pill {
+    flex-shrink: 0;
   }
 }

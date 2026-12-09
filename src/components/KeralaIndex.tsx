@@ -13,17 +13,14 @@ export default function KeralaIndex({ spots }: Props) {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [tab, setTab] = useState<"highlights" | "transit">("highlights");
+  const [canHover, setCanHover] = useState(false);
 
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
-  const tiltX = useMotionValue(0);
-  const tiltY = useMotionValue(0);
-  const smoothX = useSpring(pointerX, { stiffness: 360, damping: 32 });
-  const smoothY = useSpring(pointerY, { stiffness: 360, damping: 32 });
-  const smoothTiltX = useSpring(tiltX, { stiffness: 260, damping: 24 });
-  const smoothTiltY = useSpring(tiltY, { stiffness: 260, damping: 24 });
+  const smoothX = useSpring(pointerX, { stiffness: 420, damping: 36 });
+  const smoothY = useSpring(pointerY, { stiffness: 420, damping: 36 });
 
-  const hoveredSpot = spots.find((s) => s.id === hoveredId) ?? null;
+  const hoveredSpot = canHover && hoveredId ? spots.find((s) => s.id === hoveredId) ?? null : null;
   const openSpot = openIndex !== null ? spots[openIndex] ?? null : null;
 
   const openModal = (idx: number) => {
@@ -36,6 +33,7 @@ export default function KeralaIndex({ spots }: Props) {
   };
 
   useEffect(() => {
+    setCanHover(window.matchMedia("(hover: hover) and (pointer: fine)").matches);
     spots.forEach((s) => {
       const img = new Image();
       img.src = `/art/${s.id}.webp`;
@@ -44,36 +42,36 @@ export default function KeralaIndex({ spots }: Props) {
 
   useEffect(() => {
     if (openIndex === null) return;
+    document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpenIndex(null);
-      else if (e.key === "ArrowRight") setOpenIndex((i) => (i === null ? 0 : (i + 1) % spots.length));
+      else if (e.key === "ArrowRight")
+        setOpenIndex((i) => (i === null ? 0 : (i + 1) % spots.length));
       else if (e.key === "ArrowLeft")
         setOpenIndex((i) => (i === null ? 0 : (i - 1 + spots.length) % spots.length));
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
   }, [openIndex, spots.length]);
 
   const onStageMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const x = Math.min(e.clientX + 28, window.innerWidth - 360);
+    if (!canHover) return;
+    const x = Math.min(e.clientX + 26, window.innerWidth - 350);
     const y = Math.max(76, Math.min(e.clientY - 140, window.innerHeight - 330));
     pointerX.set(x);
     pointerY.set(y);
-    const nx = e.clientX / Math.max(1, window.innerWidth) - 0.5;
-    const ny = e.clientY / Math.max(1, window.innerHeight) - 0.5;
-    tiltY.set(nx * 8);
-    tiltX.set(-ny * 6);
-  };
-
-  const onSpotlightMove = (e: React.MouseEvent<HTMLElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-    e.currentTarget.style.setProperty("--my", `${e.clientY - rect.top}px`);
   };
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="kindex-wrap" onMouseMove={onStageMove} onMouseLeave={() => setHoveredId(null)}>
+      <div
+        className="kindex-wrap"
+        onMouseMove={canHover ? onStageMove : undefined}
+        onMouseLeave={() => setHoveredId(null)}
+      >
         <div className="index-mode-bar">
           <span className="mono accent">I. FIVE ESSENTIAL COORDINATES</span>
           <div className="view-switch" role="tablist" aria-label="Display mode">
@@ -106,7 +104,7 @@ export default function KeralaIndex({ spots }: Props) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.24 }}
+              transition={{ duration: 0.2 }}
               className="kindex-list"
             >
               {spots.map((spot, idx) => {
@@ -114,24 +112,14 @@ export default function KeralaIndex({ spots }: Props) {
                 const isDimmed = hoveredId !== null && !isActive;
 
                 return (
-                  <motion.button
+                  <button
                     key={spot.id}
                     type="button"
                     onClick={() => openModal(idx)}
-                    onMouseEnter={() => setHoveredId(spot.id)}
-                    onFocus={() => setHoveredId(spot.id)}
+                    onMouseEnter={canHover ? () => setHoveredId(spot.id) : undefined}
+                    onFocus={canHover ? () => setHoveredId(spot.id) : undefined}
                     onBlur={() => setHoveredId(null)}
-                    onMouseMove={onSpotlightMove}
-                    initial={{ opacity: 0, y: 18 }}
-                    whileInView={{ opacity: isDimmed ? 0.28 : 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.25 }}
-                    animate={{ opacity: isDimmed ? 0.28 : 1, x: isActive ? 12 : 0 }}
-                    transition={{
-                      duration: 0.28,
-                      delay: hoveredId ? 0 : idx * 0.04,
-                      ease: [0.16, 1, 0.3, 1]
-                    }}
-                    className={`kindex-row spotlight-surface ${isActive ? "is-active" : ""}`}
+                    className={`kindex-row ${isActive ? "is-active" : ""} ${isDimmed ? "is-dimmed" : ""}`}
                   >
                     <div className="krow-left">
                       <span className="mono accent">{spot.index}</span>
@@ -143,26 +131,20 @@ export default function KeralaIndex({ spots }: Props) {
                       <span className="mono krow-elev">{spot.elevation}</span>
                       <span className="mono accent" aria-hidden="true">↗</span>
                     </div>
-                  </motion.button>
+                  </button>
                 );
               })}
 
-              {/* Floating cursor-tracked engraving preview */}
+              {/* Desktop-only floating engraving preview */}
               <AnimatePresence>
                 {hoveredSpot && openSpot === null && (
                   <motion.aside
                     key={hoveredSpot.id}
-                    initial={{ opacity: 0, scale: 0.92 }}
+                    initial={{ opacity: 0, scale: 0.94 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.92 }}
-                    transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                    style={{
-                      x: smoothX,
-                      y: smoothY,
-                      rotateX: smoothTiltX,
-                      rotateY: smoothTiltY,
-                      transformPerspective: 900
-                    }}
+                    exit={{ opacity: 0, scale: 0.94 }}
+                    transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+                    style={{ x: smoothX, y: smoothY }}
                     className="hover-lens glass-panel"
                     aria-hidden="true"
                   >
@@ -181,21 +163,18 @@ export default function KeralaIndex({ spots }: Props) {
           ) : (
             <motion.div
               key="gallery"
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
               className="gallery-grid"
             >
               {spots.map((spot, idx) => (
-                <motion.button
+                <button
                   key={spot.id}
                   type="button"
                   onClick={() => openModal(idx)}
-                  onMouseMove={onSpotlightMove}
-                  whileHover={{ y: -4 }}
-                  transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-                  className="gallery-card glass-panel spotlight-surface"
+                  className="gallery-card glass-panel"
                 >
                   <div className="gcard-meta">
                     <span className="mono accent">
@@ -206,20 +185,20 @@ export default function KeralaIndex({ spots }: Props) {
                   <SpotVignette id={spot.id} alt={spot.name} />
                   <h3 className="serif gcard-title">{spot.name}</h3>
                   <p className="gcard-sub">{spot.tagline}</p>
-                </motion.button>
+                </button>
               ))}
             </motion.div>
           )}
         </AnimatePresence>
 
-        {/* Glassy Interactive Field Sheet Modal */}
+        {/* Glassy Interactive Field Sheet Modal (Desktop modal / Mobile bottom sheet) */}
         <AnimatePresence>
           {openSpot && openIndex !== null && (
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.22 }}
+              transition={{ duration: 0.2 }}
               className="sheet-backdrop"
               onClick={() => setOpenIndex(null)}
             >
@@ -227,10 +206,10 @@ export default function KeralaIndex({ spots }: Props) {
                 role="dialog"
                 aria-modal="true"
                 aria-label={openSpot.name}
-                initial={{ opacity: 0, y: 24, scale: 0.97 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 18, scale: 0.97 }}
-                transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 20 }}
+                transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
                 className="sheet-modal glass-panel"
                 onClick={(e) => e.stopPropagation()}
               >
