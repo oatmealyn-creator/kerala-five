@@ -36,6 +36,13 @@ export default function KeralaIndex({ spots }: Props) {
   };
 
   useEffect(() => {
+    spots.forEach((s) => {
+      const img = new Image();
+      img.src = `/art/${s.id}.webp`;
+    });
+  }, [spots]);
+
+  useEffect(() => {
     if (openIndex === null) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpenIndex(null);

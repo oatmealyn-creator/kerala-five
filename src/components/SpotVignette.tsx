@@ -13,7 +13,7 @@ export default function SpotVignette({ id, alt = "" }: Props) {
         alt={alt}
         width={960}
         height={720}
-        loading="lazy"
+        loading="eager"
         decoding="async"
         className="art-plate"
       />
