@@ -67,8 +67,8 @@ export default function CookieConsent() {
             </div>
 
             <p className="cookie-copy">
-              This site uses first-party cookies to store your consent choice, remember Dusk /
-              Parchment mode, and count local visits—never third-party ad trackers.
+              This site uses first-party cookies to save your consent choice, remember Canopy /
+              Kasavu theme, and count local visits—zero third-party ad trackers.
             </p>
 
             {configuring && (
@@ -84,7 +84,7 @@ export default function CookieConsent() {
                 <label className="toggle-row is-clickable">
                   <div>
                     <strong>Preferences (`malabar_theme`, `malabar_last_stop`)</strong>
-                    <span className="mono">Remembers theme & last viewed stop</span>
+                    <span className="mono">Remembers theme & last stop</span>
                   </div>
                   <input
                     type="checkbox"
@@ -142,7 +142,7 @@ export default function CookieConsent() {
 
               <button
                 type="button"
-                className="ck-btn ghost"
+                className="ck-btn"
                 onClick={() => {
                   saveConsent({ preferences: false, analytics: false });
                   setVisible(false);

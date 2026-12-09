@@ -1,27 +1,35 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import SpotIndex from "../components/SpotIndex";
-import ItineraryToggle from "../components/ItineraryToggle";
+import KeralaStage from "../components/KeralaStage";
+import CircuitStrip from "../components/CircuitStrip";
 import { fiveDayRoute, keralaSpots, sevenDayRoute } from "../data/keralaSpots";
 ---
 
 <BaseLayout
   title="Malabar Atlas — Top 5 Must-Visit Tourist Spots in Kerala"
-  description="An editorial field guide to Kerala's five essential stops: Munnar, Alleppey, Fort Kochi, Wayanad, and Varkala."
+  description="An interactive field guide to Kerala's five essential destinations: Munnar, Alleppey, Fort Kochi, Wayanad, and Varkala."
   currentPath="/"
 >
-  <!-- Hero with bespoke hand-drawn Kerala Backwaters & Western Ghats line-art canvas -->
+  <!-- Hero: Spacious Kerala Canopy & Kasavu Canvas with Interactive Water Ripples -->
   <section class="hero-stage">
     <div class="frame hero-top-grid">
-      <h1 class="serif hero-h1">
-        Five Coordinates,<br />
-        <em>across Kerala<span class="cursor-blink" aria-hidden="true">_</span></em>
-      </h1>
+      <div>
+        <span class="mono accent">KERALA FIELD GUIDE · 05 COORDINATES</span>
+        <h1 class="serif hero-h1">
+          Five Stops,<br />
+          <em>across Kerala<span class="cursor-blink" aria-hidden="true">_</span></em>
+        </h1>
+      </div>
 
-      <div class="hero-meta-notes mono">
-        <div>Western Ghats · Backwaters · Coast</div>
-        <div>Route Window · October – March</div>
-        <div class="accent">[x] Open-Jaw · COK / CCJ → TRV</div>
+      <div class="hero-right-cta">
+        <p class="hero-sub">
+          Misty tea ridges, silent backwater canals, and red laterite cliffs — curated into one
+          interactive guide without clutter.
+        </p>
+        <div class="hero-btns">
+          <a href="#explore" class="hero-btn solid">Explore the 5 ↓</a>
+          <a href="#route" class="hero-btn outline">Interactive Map →</a>
+        </div>
       </div>
     </div>
 
@@ -30,126 +38,42 @@ import { fiveDayRoute, keralaSpots, sevenDayRoute } from "../data/keralaSpots";
     </div>
 
     <div class="frame hero-bottom-strip">
-      <span class="mono">5 curated stops · 1,600m to sea level.</span>
-      <span class="mono" id="hero-ist-clock">Kochi · --:-- IST · Western Ghats → Arabian Sea</span>
+      <span class="mono">Drag cards or click the lagoon for ripples.</span>
+      <span class="mono" id="hero-ist-clock">Kochi · --:-- IST · Move cursor on water</span>
     </div>
   </section>
 
-  <!-- Section I: Hover-preview editorial index (Index / Cards toggle) -->
-  <section id="coordinates" class="section-coordinates frame">
-    <SpotIndex client:load spots={keralaSpots} />
+  <!-- Section I: Interactive Draggable Card Deck + On-Demand Field Notes Drawer -->
+  <section id="explore" class="section-stage frame">
+    <div class="section-head">
+      <span class="mono accent">I. INTERACTIVE DECK</span>
+      <span class="mono">SWIPE · CLICK · EXPAND NOTES</span>
+    </div>
+
+    <KeralaStage client:load spots={keralaSpots} />
   </section>
 
-  <!-- Section II: Polarity-flipped contrast band (Parchment in Dusk mode, Dusk in Parchment mode) -->
-  <section id="specs" class="band-contrast section-specs">
+  <!-- Section II: Polarity Flip (Kasavu Ivory in Canopy mode) — Interactive Animated Route Map -->
+  <section id="route" class="band-contrast section-route">
     <div class="frame">
-      <div class="specs-topbar">
-        <span class="mono">II. FIELD SPECIFICATIONS & ROUTE NOTES</span>
-        <span class="mono">H2 / H3 EDITORIAL BREAKDOWN</span>
+      <div class="section-head">
+        <span class="mono accent">II. NORTH-TO-SOUTH CIRCUIT</span>
+        <a href="/itinerary" class="mono clean-link">OPEN FULL CHECKLIST ↗</a>
       </div>
 
-      <div class="specs-intro-row">
-        <p class="serif specs-statement">
-          Designed for <em>unhurried</em> pacing — early ridge light, narrow canal canoes, and
-          open-jaw airport routing.
-        </p>
-      </div>
-
-      <div class="specs-list">
-        {
-          keralaSpots.map((spot) => (
-            <article id={spot.id} class="spec-item">
-              <div class="spec-item-left">
-                <div class="spec-kicker-line">
-                  <span class="mono accent">{spot.index}</span>
-                  <span class="mono">{spot.coordinates}</span>
-                </div>
-                <h2 class="serif spec-title">{spot.name}</h2>
-                <p class="mono spec-sub">{spot.region}</p>
-
-                <dl class="spec-dl">
-                  <div>
-                    <dt class="mono">Elevation</dt>
-                    <dd>{spot.elevation}</dd>
-                  </div>
-                  <div>
-                    <dt class="mono">Window</dt>
-                    <dd>{spot.bestWindow}</dd>
-                  </div>
-                  <div>
-                    <dt class="mono">Stay</dt>
-                    <dd>{spot.stayDuration}</dd>
-                  </div>
-                </dl>
-              </div>
-
-              <div class="spec-item-right">
-                <p class="spec-summary">{spot.summary}</p>
-
-                <div class="spec-cols">
-                  <div>
-                    <h3 class="mono col-h3">Highlights & Experiences</h3>
-                    <ul class="spec-ul">
-                      {spot.highlights.map((h) => (
-                        <li>{h}</li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 class="mono col-h3">Best Time & How to Reach</h3>
-                    <ul class="spec-ul">
-                      {spot.reachAndTiming.map((r) => (
-                        <li>{r}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                <div class="local-note glass-panel">
-                  <span class="mono accent">FIELD NOTE</span>
-                  <p>{spot.insiderNote}</p>
-                </div>
-              </div>
-            </article>
-          ))
-        }
-      </div>
-
-      <div id="pacing" class="pacing-section">
-        <div class="specs-topbar">
-          <span class="mono">III. CIRCUIT PACING</span>
-          <a href="/itinerary" class="mono accent clean-link">FULL 7-DAY CHECKLIST ↗</a>
-        </div>
-
-        <div class="pacing-wrap">
-          <ItineraryToggle client:visible fiveDay={fiveDayRoute} sevenDay={sevenDayRoute} />
-
-          <aside class="logistics-col">
-            <div class="glass-panel log-card">
-              <span class="mono accent">AIRPORT PAIRING</span>
-              <h3 class="serif">Open-Jaw Advantage</h3>
-              <p>
-                Land in Kochi (COK) or Kozhikode (CCJ) and fly out of Trivandrum (TRV) so every leg
-                flows south without backtracking.
-              </p>
-            </div>
-            <div class="glass-panel log-card">
-              <span class="mono accent">PACKING RULE</span>
-              <h3 class="serif">Coastal Heat + Ridge Mist</h3>
-              <p>
-                Keep breathable linen for Fort Kochi, Alleppey, and Varkala; carry one warm fleece
-                for 10–14°C Munnar dawns.
-              </p>
-            </div>
-          </aside>
-        </div>
-      </div>
+      <CircuitStrip client:visible fiveDay={fiveDayRoute} sevenDay={sevenDayRoute} />
     </div>
   </section>
 </BaseLayout>
 
 <script>
+  interface Ripple {
+    x: number;
+    y: number;
+    r: number;
+    alpha: number;
+  }
+
   function initHeroScene() {
     const canvas = document.getElementById("kerala-hero-canvas") as HTMLCanvasElement | null;
     if (!canvas) return;
@@ -160,12 +84,35 @@ import { fiveDayRoute, keralaSpots, sevenDayRoute } from "../data/keralaSpots";
     let pointerX = 0.5;
     let pointerY = 0.5;
     let raf = 0;
+    const ripples: Ripple[] = [];
+    let lastRippleAt = 0;
+
+    const spawnRipple = (clientX: number, clientY: number, strength = 0.65) => {
+      const rect = canvas.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      if (y > rect.height * 0.56) {
+        ripples.push({ x, y, r: 4, alpha: strength });
+        if (ripples.length > 16) ripples.shift();
+      }
+    };
 
     const onMove = (e: MouseEvent) => {
       pointerX = e.clientX / Math.max(1, window.innerWidth);
       pointerY = e.clientY / Math.max(1, window.innerHeight);
+      const now = performance.now();
+      if (now - lastRippleAt > 180) {
+        lastRippleAt = now;
+        spawnRipple(e.clientX, e.clientY, 0.45);
+      }
     };
+
+    const onClick = (e: MouseEvent) => {
+      spawnRipple(e.clientX, e.clientY, 0.9);
+    };
+
     window.addEventListener("mousemove", onMove, { passive: true });
+    canvas.addEventListener("click", onClick);
 
     const drawPalm = (
       x: number,
@@ -177,7 +124,7 @@ import { fiveDayRoute, keralaSpots, sevenDayRoute } from "../data/keralaSpots";
     ) => {
       ctx.save();
       ctx.strokeStyle = stroke;
-      ctx.lineWidth = 1.25;
+      ctx.lineWidth = 1.3;
       const topX = x + lean + sway;
       const topY = baseY - height;
       ctx.beginPath();
@@ -187,17 +134,12 @@ import { fiveDayRoute, keralaSpots, sevenDayRoute } from "../data/keralaSpots";
 
       const angles = [-2.6, -2.0, -1.35, -0.5, 0.25, 0.85];
       angles.forEach((a, idx) => {
-        const len = height * (0.28 + (idx % 2) * 0.08);
+        const len = height * (0.29 + (idx % 2) * 0.08);
         const fx = topX + Math.cos(a + sway * 0.015) * len;
         const fy = topY + Math.sin(a + sway * 0.015) * len + len * 0.28;
         ctx.beginPath();
         ctx.moveTo(topX, topY);
-        ctx.quadraticCurveTo(
-          (topX + fx) * 0.5,
-          topY + (fy - topY) * 0.2 - 6,
-          fx,
-          fy
-        );
+        ctx.quadraticCurveTo((topX + fx) * 0.5, topY + (fy - topY) * 0.2 - 6, fx, fy);
         ctx.stroke();
       });
       ctx.restore();
@@ -216,50 +158,50 @@ import { fiveDayRoute, keralaSpots, sevenDayRoute } from "../data/keralaSpots";
       ctx.scale(dpr, dpr);
       ctx.clearRect(0, 0, cw, ch);
 
-      const isLight = document.documentElement.getAttribute("data-theme") === "parchment";
-      const fgMain = isLight ? "rgba(17, 17, 15, 0.72)" : "rgba(242, 238, 229, 0.72)";
-      const fgSoft = isLight ? "rgba(17, 17, 15, 0.28)" : "rgba(242, 238, 229, 0.28)";
-      const fgFaint = isLight ? "rgba(17, 17, 15, 0.14)" : "rgba(242, 238, 229, 0.14)";
-      const accent = "rgba(40, 166, 117, 0.88)";
+      const isKasavu = document.documentElement.getAttribute("data-theme") === "kasavu";
+      const fgMain = isKasavu ? "rgba(11, 40, 30, 0.78)" : "rgba(244, 239, 227, 0.78)";
+      const fgSoft = isKasavu ? "rgba(11, 40, 30, 0.30)" : "rgba(244, 239, 227, 0.30)";
+      const fgFaint = isKasavu ? "rgba(11, 40, 30, 0.14)" : "rgba(244, 239, 227, 0.14)";
+      const gold = "rgba(217, 155, 38, 0.92)";
 
       const t = reduceMotion ? 0 : now * 0.001;
-      const px = (pointerX - 0.5) * 14;
+      const px = (pointerX - 0.5) * 16;
       const py = (pointerY - 0.5) * 8;
 
-      const horizonY = ch * 0.62;
-      const sunX = cw * 0.57 + px * 0.6;
-      const sunY = ch * 0.24 + py * 0.4;
+      const horizonY = ch * 0.6;
+      const sunX = cw * 0.58 + px * 0.65;
+      const sunY = ch * 0.23 + py * 0.45;
 
-      // 1. Celestial sun/moon halo behind the Western Ghats
-      ctx.strokeStyle = fgMain;
-      ctx.lineWidth = 1.3;
+      // Golden Kasavu sun disc + rotating dashed ring
+      ctx.strokeStyle = gold;
+      ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.arc(sunX, sunY, Math.min(cw, ch) * 0.055, 0, Math.PI * 2);
+      ctx.arc(sunX, sunY, Math.min(cw, ch) * 0.056, 0, Math.PI * 2);
       ctx.stroke();
 
       ctx.save();
       ctx.translate(sunX, sunY);
-      ctx.rotate(t * 0.08);
+      ctx.rotate(t * 0.09);
       ctx.setLineDash([2, 6]);
       ctx.strokeStyle = fgSoft;
       ctx.beginPath();
-      ctx.arc(0, 0, Math.min(cw, ch) * 0.085, 0, Math.PI * 2);
+      ctx.arc(0, 0, Math.min(cw, ch) * 0.088, 0, Math.PI * 2);
       ctx.stroke();
       ctx.restore();
 
-      // 2. Distant Western Ghats mountain range + stippled contour lines
+      // Western Ghats tea ridges
       const ridgeY = (x: number) => {
         const nx = x / Math.max(1, cw);
         return (
           horizonY -
-          Math.exp(-Math.pow((nx - 0.56) / 0.18, 2)) * (ch * 0.34) -
-          Math.exp(-Math.pow((nx - 0.88) / 0.16, 2)) * (ch * 0.18) -
+          Math.exp(-Math.pow((nx - 0.57) / 0.18, 2)) * (ch * 0.35) -
+          Math.exp(-Math.pow((nx - 0.88) / 0.16, 2)) * (ch * 0.19) -
           Math.sin(nx * 10) * 5
         );
       };
 
       ctx.strokeStyle = fgMain;
-      ctx.lineWidth = 1.25;
+      ctx.lineWidth = 1.3;
       ctx.beginPath();
       for (let x = 0; x <= cw; x += 6) {
         const y = ridgeY(x);
@@ -268,9 +210,9 @@ import { fiveDayRoute, keralaSpots, sevenDayRoute } from "../data/keralaSpots";
       }
       ctx.stroke();
 
-      // Fine stippled terrace contours along the Ghats
+      // Stippled tea terraces
       ctx.save();
-      ctx.setLineDash([1.2, 5]);
+      ctx.setLineDash([1.3, 5]);
       ctx.strokeStyle = fgSoft;
       for (let band = 1; band <= 4; band++) {
         ctx.beginPath();
@@ -285,44 +227,17 @@ import { fiveDayRoute, keralaSpots, sevenDayRoute } from "../data/keralaSpots";
       }
       ctx.restore();
 
-      // 3. Mid-ground spit with distant temple gopuram / lighthouse & palm cluster
-      ctx.strokeStyle = fgMain;
-      ctx.lineWidth = 1.1;
-      ctx.beginPath();
-      ctx.moveTo(0, horizonY - ch * 0.09);
-      ctx.quadraticCurveTo(cw * 0.18, horizonY - ch * 0.15, cw * 0.45, horizonY - 2);
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.moveTo(cw * 0.66, horizonY - 2);
-      ctx.quadraticCurveTo(cw * 0.83, horizonY - ch * 0.08, cw, horizonY - ch * 0.04);
-      ctx.stroke();
-
-      // Fort Kochi cantilevered net silhouette on right spit
-      const netX = cw * 0.81;
-      const netY = horizonY - ch * 0.055;
-      ctx.strokeStyle = fgSoft;
-      ctx.beginPath();
-      ctx.moveTo(netX, netY + 12);
-      ctx.lineTo(netX + 16, netY - 12);
-      ctx.lineTo(netX + 34, netY - 22);
-      ctx.moveTo(netX + 34, netY - 22);
-      ctx.lineTo(netX + 42, netY - 2);
-      ctx.lineTo(netX + 24, netY + 4);
-      ctx.closePath();
-      ctx.stroke();
-
-      // 4. Horizon line & Vembanad lagoon ripples
+      // Lagoon horizon & gently drifting kettuvallam
       ctx.strokeStyle = fgFaint;
       ctx.beginPath();
       ctx.moveTo(0, horizonY);
       ctx.lineTo(cw, horizonY);
       ctx.stroke();
 
-      for (let i = 0; i < 18; i++) {
-        const wy = horizonY + 14 + i * ((ch - horizonY - 24) / 18);
-        const wx = ((i * 193) % (cw * 0.8)) + Math.sin(t * 0.6 + i) * 10;
-        const wlen = 26 + ((i * 29) % 58);
+      for (let i = 0; i < 16; i++) {
+        const wy = horizonY + 14 + i * ((ch - horizonY - 22) / 16);
+        const wx = ((i * 193) % (cw * 0.8)) + Math.sin(t * 0.65 + i) * 10;
+        const wlen = 28 + ((i * 29) % 58);
         ctx.strokeStyle = i % 5 === 0 ? fgSoft : fgFaint;
         ctx.beginPath();
         ctx.moveTo(wx, wy);
@@ -330,12 +245,28 @@ import { fiveDayRoute, keralaSpots, sevenDayRoute } from "../data/keralaSpots";
         ctx.stroke();
       }
 
-      // 5. Drifting wooden Kerala kettuvallam (houseboat) with jade lantern
+      // Interactive pointer ripples on the lagoon
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const rp = ripples[i];
+        rp.r += 0.85;
+        rp.alpha *= 0.965;
+        if (rp.alpha < 0.03) {
+          ripples.splice(i, 1);
+          continue;
+        }
+        ctx.strokeStyle = `rgba(217, 155, 38, ${rp.alpha.toFixed(3)})`;
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.ellipse(rp.x, rp.y, rp.r * 1.9, rp.r * 0.45, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // Wooden Kerala kettuvallam
       const boatSpan = cw * 0.56;
-      const boatX = cw * 0.24 + ((t * 10) % boatSpan);
+      const boatX = cw * 0.24 + ((t * 11) % boatSpan);
       const boatY = horizonY + ch * 0.14 + Math.sin(t * 1.4) * 2.2;
       ctx.strokeStyle = fgMain;
-      ctx.lineWidth = 1.3;
+      ctx.lineWidth = 1.35;
       ctx.beginPath();
       ctx.moveTo(boatX - 24, boatY);
       ctx.lineTo(boatX + 24, boatY);
@@ -343,18 +274,15 @@ import { fiveDayRoute, keralaSpots, sevenDayRoute } from "../data/keralaSpots";
       ctx.lineTo(boatX - 18, boatY + 8);
       ctx.closePath();
       ctx.stroke();
-      // Woven bamboo canopy arc
       ctx.beginPath();
       ctx.arc(boatX + 1, boatY, 12, Math.PI, 0);
       ctx.stroke();
-      // Accent lantern + reflection
-      ctx.fillStyle = accent;
+      ctx.fillStyle = gold;
       ctx.beginPath();
-      ctx.arc(boatX - 15, boatY - 4, 2.3, 0, Math.PI * 2);
+      ctx.arc(boatX - 15, boatY - 4, 2.5, 0, Math.PI * 2);
       ctx.fill();
 
-      // 6. Foreground laterite bank + swaying coconut palms (left)
-      const bankY = ch * 0.86;
+      // Foreground swaying coconut palms
       ctx.strokeStyle = fgMain;
       ctx.lineWidth = 1.4;
       ctx.beginPath();
@@ -362,11 +290,11 @@ import { fiveDayRoute, keralaSpots, sevenDayRoute } from "../data/keralaSpots";
       ctx.quadraticCurveTo(cw * 0.14, ch * 0.68, cw * 0.34, ch * 0.99);
       ctx.stroke();
 
-      drawPalm(cw * 0.10, ch * 0.73, ch * 0.42, -16, Math.sin(t * 0.9) * 5, fgMain);
-      drawPalm(cw * 0.16, ch * 0.76, ch * 0.50, 22, Math.cos(t * 0.75) * 6, fgMain);
-      drawPalm(cw * 0.22, ch * 0.82, ch * 0.32, 26, Math.sin(t * 1.1 + 1) * 4, fgSoft);
+      drawPalm(cw * 0.10, ch * 0.73, ch * 0.43, -16, Math.sin(t * 0.9) * 5, fgMain);
+      drawPalm(cw * 0.16, ch * 0.76, ch * 0.51, 22, Math.cos(t * 0.75) * 6, fgMain);
+      drawPalm(cw * 0.22, ch * 0.82, ch * 0.33, 26, Math.sin(t * 1.1 + 1) * 4, fgSoft);
 
-      // Foreground coastal reeds (bottom right)
+      // Reeds on right bank
       ctx.strokeStyle = fgSoft;
       ctx.lineWidth = 1.1;
       for (let r = 0; r < 22; r++) {
@@ -377,16 +305,6 @@ import { fiveDayRoute, keralaSpots, sevenDayRoute } from "../data/keralaSpots";
         ctx.moveTo(rx, ch);
         ctx.quadraticCurveTo(rx + sway * 0.4, ch - rh * 0.5, rx + sway, ch - rh);
         ctx.stroke();
-      }
-
-      // Subtle fireflies / monsoon mist particles in Dusk mode
-      if (!isLight) {
-        for (let p = 0; p < 12; p++) {
-          const fx = ((p * 173 + t * 8) % cw);
-          const fy = horizonY * 0.4 + ((p * 97) % (ch * 0.45)) + Math.sin(t + p) * 6;
-          ctx.fillStyle = p % 4 === 0 ? accent : fgSoft;
-          ctx.fillRect(fx, fy, 1.5, 1.5);
-        }
       }
 
       ctx.restore();
@@ -402,6 +320,7 @@ import { fiveDayRoute, keralaSpots, sevenDayRoute } from "../data/keralaSpots";
       () => {
         cancelAnimationFrame(raf);
         window.removeEventListener("mousemove", onMove);
+        canvas.removeEventListener("click", onClick);
       },
       { once: true }
     );
@@ -412,26 +331,24 @@ import { fiveDayRoute, keralaSpots, sevenDayRoute } from "../data/keralaSpots";
 
 <style is:global>
   .hero-stage {
-    min-height: calc(100svh - 3.35rem);
+    min-height: calc(100svh - 3.5rem);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding-top: clamp(1.75rem, 4vw, 3.25rem);
+    padding-top: clamp(2rem, 4.5vw, 3.5rem);
   }
 
   .hero-top-grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1.5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: end;
   }
 
   .hero-h1 {
-    margin: 0;
-    font-size: clamp(2.85rem, 6.2vw, 5.2rem);
-    line-height: 0.98;
-    font-weight: 400;
+    margin: 0.45rem 0 0;
+    font-size: clamp(2.85rem, 6.2vw, 5.15rem);
+    line-height: 0.96;
   }
 
   .hero-h1 em {
@@ -449,25 +366,64 @@ import { fiveDayRoute, keralaSpots, sevenDayRoute } from "../data/keralaSpots";
     }
   }
 
-  .hero-meta-notes {
-    text-align: right;
+  .hero-right-cta {
     display: flex;
     flex-direction: column;
-    gap: 0.3rem;
-    padding-top: 0.35rem;
+    gap: 1.15rem;
+    padding-bottom: 0.35rem;
+  }
+
+  .hero-sub {
+    margin: 0;
+    color: var(--fg-80);
+    font-size: 0.98rem;
+  }
+
+  .hero-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .hero-btn {
+    padding: 0.55rem 1.05rem;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: transform 0.2s var(--ease-craft), border-color 0.2s;
+  }
+
+  .hero-btn.solid {
+    background: var(--accent);
+    color: var(--c-emerald);
+    font-weight: 500;
+    border: 1px solid var(--accent);
+  }
+
+  .hero-btn.outline {
+    border: 1px solid var(--fg-25);
+    color: var(--fg);
+  }
+
+  .hero-btn:hover {
+    transform: translateY(-1px);
+    border-color: var(--accent);
   }
 
   .hero-canvas-wrap {
     flex: 1;
-    min-height: clamp(17rem, 44vh, 30rem);
+    min-height: clamp(16rem, 42vh, 28rem);
     width: 100%;
-    position: relative;
   }
 
   #kerala-hero-canvas {
     width: 100%;
     height: 100%;
     display: block;
+    cursor: crosshair;
   }
 
   .hero-bottom-strip {
@@ -475,150 +431,112 @@ import { fiveDayRoute, keralaSpots, sevenDayRoute } from "../data/keralaSpots";
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 0.75rem;
-    padding-block: 0.95rem 1.25rem;
+    padding-block: 0.9rem 1.15rem;
     border-top: 1px solid var(--fg-14);
   }
 
-  /* Section I: SpotIndex */
-  .section-coordinates {
-    padding-block: clamp(4rem, 8vw, 7rem);
+  /* Section I: KeralaStage */
+  .section-stage {
+    padding-block: clamp(4rem, 8vw, 6.5rem);
     border-top: 1px solid var(--fg-14);
     scroll-margin-top: 3.5rem;
   }
 
-  .index-topbar,
-  .specs-topbar {
+  .section-head {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 1rem;
+    padding-bottom: 1.25rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--fg-14);
   }
 
-  .view-switch {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
+  .stage-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(1.5rem, 4vw, 3.25rem);
+    align-items: start;
   }
 
-  .view-btn {
-    background: transparent;
-    border: 0;
-    padding: 0.15rem 0.25rem;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--fg-55);
-    cursor: pointer;
-    transition: color 0.2s;
-  }
-
-  .view-btn.is-active,
-  .view-btn:hover {
-    color: var(--fg);
-    text-decoration: underline;
-    text-decoration-color: var(--accent);
-    text-underline-offset: 4px;
-  }
-
-  .index-statement-row,
-  .specs-intro-row {
+  .stage-rail {
     display: flex;
-    justify-content: flex-end;
-    margin-block: clamp(2.5rem, 6vw, 5rem);
-  }
-
-  .index-statement,
-  .specs-statement {
-    margin: 0;
-    max-width: 44rem;
-    text-align: right;
-    font-size: clamp(1.65rem, 3.2vw, 2.6rem);
-    line-height: 1.18;
-  }
-
-  .index-statement em,
-  .specs-statement em {
-    font-style: italic;
-    color: var(--accent);
-  }
-
-  .index-rows {
-    position: relative;
+    flex-direction: column;
     border-top: 1px solid var(--fg-14);
   }
 
-  .index-row {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-block: clamp(1.15rem, 2.6vw, 1.85rem);
+  .rail-item {
+    position: relative;
+    background: transparent;
+    border: 0;
     border-bottom: 1px solid var(--fg-14);
-    text-decoration: none;
-    transition: opacity 0.25s var(--ease-craft), padding-left 0.25s var(--ease-craft);
-  }
-
-  .index-row.is-dimmed {
-    opacity: 0.34;
-  }
-
-  .index-row.is-active,
-  .index-row:hover {
-    padding-left: 0.65rem;
-  }
-
-  .index-row-left {
-    display: flex;
+    padding: 1.15rem 0.4rem;
+    color: var(--fg-55);
+    display: grid;
+    grid-template-columns: 2.2rem 1fr auto;
     align-items: baseline;
-    gap: 1.15rem;
-    min-width: 0;
+    gap: 0.9rem;
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.2s, padding-left 0.2s var(--ease-craft);
   }
 
-  .index-num {
+  .rail-item:hover,
+  .rail-item.is-active {
+    color: var(--fg);
+    padding-left: 0.8rem;
+  }
+
+  .rail-item.is-active .rail-num {
     color: var(--accent);
   }
 
-  .index-name {
-    font-size: clamp(1.9rem, 4.3vw, 3.35rem);
-    line-height: 1.04;
+  .rail-name {
+    font-size: clamp(1.55rem, 3vw, 2.35rem);
+    line-height: 1.05;
   }
 
-  .index-row.is-active .index-name {
+  .rail-item.is-active .rail-name {
     font-style: italic;
   }
 
-  .index-row-right {
-    display: flex;
-    align-items: baseline;
-    gap: 1.25rem;
-    flex-shrink: 0;
-  }
-
-  /* Cursor-following floating preview */
-  .floating-preview {
-    position: fixed;
-    top: 0;
+  .rail-bar {
+    position: absolute;
     left: 0;
-    width: 320px;
-    padding: 0.9rem;
-    pointer-events: none;
-    z-index: 45;
+    top: 18%;
+    bottom: 18%;
+    width: 3px;
+    border-radius: 999px;
+    background: var(--accent);
   }
 
-  .fp-head {
+  .deck-hint-row {
     display: flex;
     justify-content: space-between;
-    gap: 0.5rem;
-    margin-bottom: 0.55rem;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
   }
 
-  .fp-tagline {
-    margin: 0.55rem 0 0;
-    font-size: 0.84rem;
-    color: var(--fg-80);
-    line-height: 1.45;
+  .stage-card {
+    padding: clamp(1.25rem, 3vw, 1.85rem);
+    cursor: grab;
+    touch-action: pan-y;
+  }
+
+  .stage-card:active {
+    cursor: grabbing;
+  }
+
+  .card-top-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .card-visual {
+    margin-bottom: 1rem;
   }
 
   .vignette-svg {
@@ -628,188 +546,178 @@ import { fiveDayRoute, keralaSpots, sevenDayRoute } from "../data/keralaSpots";
     color: var(--fg);
   }
 
-  /* Cards toggle view */
-  .cards-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
-  }
-
-  .spot-card {
-    padding: 1.25rem;
-    text-decoration: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.85rem;
-    transition: border-color 0.25s var(--ease-craft), transform 0.25s var(--ease-craft);
-  }
-
-  .spot-card:hover {
-    border-color: var(--accent);
-    transform: translateY(-2px);
-  }
-
-  .sc-head,
-  .sc-foot {
-    display: flex;
-    justify-content: space-between;
-    gap: 0.75rem;
-  }
-
-  .sc-title {
+  .card-title {
     margin: 0;
-    font-size: 1.85rem;
-    line-height: 1.05;
-  }
-
-  .sc-tagline {
-    margin: 0;
-    font-size: 0.92rem;
-    color: var(--fg-80);
-  }
-
-  /* Section II Contrast Polarity Band */
-  .section-specs {
-    padding-block: clamp(4.5rem, 8vw, 7rem);
-    border-top: 1px solid var(--fg-14);
-  }
-
-  .specs-list {
-    border-top: 1px solid var(--fg-14);
-  }
-
-  .spec-item {
-    display: grid;
-    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
-    gap: clamp(1.5rem, 4vw, 3.5rem);
-    padding-block: clamp(2.25rem, 4.5vw, 3.5rem);
-    border-bottom: 1px solid var(--fg-14);
-    scroll-margin-top: 4.5rem;
-  }
-
-  .spec-kicker-line {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.85rem;
-    margin-bottom: 0.5rem;
-  }
-
-  .spec-title {
-    margin: 0;
-    font-size: clamp(2rem, 3.8vw, 2.95rem);
+    font-size: clamp(2rem, 3.6vw, 2.7rem);
     line-height: 1.02;
   }
 
-  .spec-sub {
+  .card-tagline {
     margin: 0.45rem 0 0;
+    color: var(--fg-80);
+    font-size: 0.98rem;
   }
 
-  .spec-dl {
-    margin: 1.4rem 0 0;
-    padding-top: 1rem;
+  .card-metrics {
+    margin-top: 1.25rem;
+    padding-block: 0.9rem;
     border-top: 1px solid var(--fg-14);
+    border-bottom: 1px solid var(--fg-14);
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.75rem;
   }
 
-  .spec-dl dd {
-    margin: 0.2rem 0 0;
-    font-size: 0.9rem;
+  .card-metrics strong {
+    display: block;
+    margin-top: 0.18rem;
+    font-size: 0.92rem;
     font-weight: 500;
   }
 
-  .spec-summary {
-    margin: 0 0 1.45rem;
-    font-size: 1.02rem;
-    color: var(--fg-80);
+  .card-actions {
+    margin-top: 1.1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
   }
 
-  .spec-cols {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
+  .nav-pair {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
   }
 
-  .col-h3 {
-    margin: 0 0 0.65rem;
+  .pill-btn {
+    background: transparent;
+    border: 1px solid var(--fg-25);
     color: var(--fg);
+    border-radius: 999px;
+    padding: 0.38rem 0.85rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s, color 0.2s;
   }
 
-  .spec-ul {
+  .pill-btn.is-accent {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .pill-btn.is-open,
+  .pill-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .drawer-clip {
+    overflow: hidden;
+  }
+
+  .drawer-inner {
+    margin-top: 1.15rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--fg-14);
+  }
+
+  .drawer-tabs {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .dtab {
+    background: transparent;
+    border: 0;
+    padding: 0.2rem 0;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--fg-55);
+    cursor: pointer;
+  }
+
+  .dtab.is-active {
+    color: var(--accent);
+    border-bottom: 1.5px solid var(--accent);
+  }
+
+  .drawer-list {
     margin: 0;
     padding-left: 1.1rem;
-    font-size: 0.92rem;
-    color: var(--fg-80);
-  }
-
-  .spec-ul li + li {
-    margin-top: 0.45rem;
-  }
-
-  .local-note {
-    margin-top: 1.4rem;
-    padding: 0.9rem 1.1rem;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.8rem;
-  }
-
-  .local-note p {
-    margin: 0;
     font-size: 0.9rem;
     color: var(--fg-80);
   }
 
-  /* Pacing subsection */
-  .pacing-section {
-    margin-top: clamp(3.5rem, 6vw, 5.5rem);
+  .drawer-list li + li {
+    margin-top: 0.35rem;
+  }
+
+  .drawer-tip {
+    margin: 0.85rem 0 0;
+    font-size: 0.86rem;
+    color: var(--fg-80);
+  }
+
+  /* Section II: Contrast Flip & CircuitStrip */
+  .section-route {
+    padding-block: clamp(4rem, 8vw, 6.5rem);
+    border-top: 1px solid var(--fg-14);
+    scroll-margin-top: 3.5rem;
   }
 
   .clean-link {
     text-decoration: none;
     border-bottom: 1px solid var(--accent);
     padding-bottom: 2px;
+    color: var(--accent);
   }
 
-  .pacing-wrap {
-    margin-top: 1.5rem;
+  .circuit-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-    gap: 1.25rem;
-    align-items: start;
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    gap: 1.5rem;
+    align-items: stretch;
   }
 
-  .pacing-box {
-    padding: 1.5rem;
-    border: 1px solid var(--fg-14);
-    border-radius: 3px;
-    background: var(--glass-card);
-    backdrop-filter: blur(20px);
+  .circuit-map,
+  .circuit-panel {
+    padding: 1.4rem;
   }
 
+  .cmap-head,
   .pacing-head {
     display: flex;
-    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 1rem;
-    padding-bottom: 1.1rem;
+    padding-bottom: 0.95rem;
     border-bottom: 1px solid var(--fg-14);
+  }
+
+  .kerala-svg {
+    width: 100%;
+    max-height: 290px;
+    display: block;
+    margin-top: 0.75rem;
+    color: var(--fg);
   }
 
   .pacing-title {
     margin: 0.25rem 0 0;
-    font-family: var(--font-serif);
     font-size: 1.55rem;
-    font-weight: 400;
   }
 
   .mode-switch {
     display: inline-flex;
-    border: 1px solid var(--fg-28);
-    border-radius: 2px;
+    border: 1px solid var(--fg-25);
+    border-radius: 999px;
     padding: 2px;
   }
 
@@ -818,11 +726,11 @@ import { fiveDayRoute, keralaSpots, sevenDayRoute } from "../data/keralaSpots";
     border: 0;
     background: transparent;
     color: var(--fg-55);
-    padding: 0.38rem 0.85rem;
+    padding: 0.35rem 0.85rem;
     font-family: var(--font-mono);
     font-size: 0.7rem;
     text-transform: uppercase;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
     cursor: pointer;
   }
 
@@ -833,6 +741,7 @@ import { fiveDayRoute, keralaSpots, sevenDayRoute } from "../data/keralaSpots";
   .mode-bg {
     position: absolute;
     inset: 0;
+    border-radius: 999px;
     background: var(--fg);
     z-index: 0;
   }
@@ -844,81 +753,63 @@ import { fiveDayRoute, keralaSpots, sevenDayRoute } from "../data/keralaSpots";
 
   .pacing-list {
     list-style: none;
-    margin: 0;
+    margin: 0.5rem 0 0;
     padding: 0;
   }
 
-  .pacing-row {
-    display: grid;
-    grid-template-columns: 4.5rem 1fr;
-    gap: 0.9rem;
-    padding-block: 0.9rem;
+  .day-btn {
+    width: 100%;
+    background: transparent;
+    border: 0;
     border-bottom: 1px solid var(--fg-14);
+    padding: 0.72rem 0.45rem;
+    color: inherit;
+    display: grid;
+    grid-template-columns: 4.2rem 1fr auto;
+    align-items: baseline;
+    gap: 0.75rem;
+    text-align: left;
+    cursor: pointer;
+    transition: padding-left 0.2s var(--ease-craft), background-color 0.2s;
   }
 
-  .pacing-row:last-child {
-    border-bottom: 0;
-    padding-bottom: 0;
+  .day-btn:hover,
+  .day-btn.is-active {
+    padding-left: 0.8rem;
+    background: var(--fg-06);
   }
 
-  .pacing-top {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.5rem;
+  .day-title {
+    font-weight: 500;
+    font-size: 0.95rem;
   }
 
-  .pacing-main p {
-    margin: 0.25rem 0 0;
-    font-size: 0.9rem;
-    color: var(--fg-80);
-  }
-
-  .logistics-col {
+  .day-focus-strip {
+    margin-top: 1rem;
+    padding-top: 0.85rem;
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 0.25rem;
   }
 
-  .log-card {
-    padding: 1.25rem 1.35rem;
-  }
-
-  .log-card h3 {
-    margin: 0.35rem 0 0.45rem;
-    font-size: 1.35rem;
-  }
-
-  .log-card p {
+  .day-focus-strip p {
     margin: 0;
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     color: var(--fg-80);
   }
 
-  @media (max-width: 960px) {
-    .spec-item,
-    .pacing-wrap,
-    .cards-grid {
+  @media (max-width: 920px) {
+    .hero-top-grid,
+    .stage-shell,
+    .circuit-grid {
       grid-template-columns: 1fr;
-    }
-    .floating-preview {
-      display: none;
     }
   }
 
-  @media (max-width: 680px) {
-    .hero-meta-notes {
-      text-align: left;
-    }
-    .spec-cols {
-      grid-template-columns: 1fr;
-    }
-    .index-elev {
+  @media (max-width: 560px) {
+    .rail-tag,
+    .day-route {
       display: none;
-    }
-    .index-statement,
-    .specs-statement {
-      text-align: left;
     }
   }
 

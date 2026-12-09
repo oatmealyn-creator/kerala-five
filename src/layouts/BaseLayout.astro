@@ -13,7 +13,7 @@ const { title, description, currentPath = "/" } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en" data-theme="dusk">
+<html lang="en" data-theme="canopy">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -23,14 +23,14 @@ const { title, description, currentPath = "/" } = Astro.props;
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta name="theme-color" content="#11110f" />
+    <meta name="theme-color" content="#0b281e" />
     <script is:inline>
       (function () {
         try {
           var match = document.cookie.match(/(?:^|;\s*)malabar_theme=([^;]+)/);
           if (match) {
             var val = decodeURIComponent(match[1]);
-            if (val === "parchment" || val === "dusk") {
+            if (val === "kasavu" || val === "canopy") {
               document.documentElement.setAttribute("data-theme", val);
             }
           }
@@ -44,14 +44,17 @@ const { title, description, currentPath = "/" } = Astro.props;
 
     <header class="site-topbar">
       <div class="frame topbar-inner">
-        <a href="/" class="brand-wordmark mono">MALABAR ATLAS</a>
+        <a href="/" class="brand-wordmark mono">
+          <span class="brand-gem" aria-hidden="true"></span>
+          MALABAR ATLAS
+        </a>
 
         <div class="topbar-right">
           <span class="mono telemetry-readout" id="ist-clock">KERALA · IST --:--</span>
 
           <nav class="topbar-nav" aria-label="Primary">
-            <a href="/#coordinates" class={currentPath === "/" ? "is-active" : ""}>STOPS</a>
-            <a href="/itinerary" class={currentPath === "/itinerary" ? "is-active" : ""}>CIRCUIT</a>
+            <a href="/#explore" class={currentPath === "/" ? "is-active" : ""}>SPOTS</a>
+            <a href="/#route" class={currentPath === "/itinerary" ? "is-active" : ""}>ROUTE</a>
             <a href="/privacy" class={currentPath === "/privacy" ? "is-active" : ""}>PRIVACY</a>
           </nav>
 
@@ -59,10 +62,10 @@ const { title, description, currentPath = "/" } = Astro.props;
             type="button"
             id="theme-toggle"
             class="theme-btn mono"
-            aria-label="Toggle Dusk and Parchment theme"
+            aria-label="Toggle Canopy and Kasavu theme"
           >
             <span class="theme-dot" aria-hidden="true"></span>
-            <span id="theme-label">DUSK</span>
+            <span id="theme-label">CANOPY</span>
           </button>
         </div>
       </div>
@@ -73,9 +76,8 @@ const { title, description, currentPath = "/" } = Astro.props;
     </main>
 
     <footer class="site-footer">
-      <canvas id="footer-reeds-canvas" aria-hidden="true"></canvas>
       <div class="frame footer-inner">
-        <span class="mono">© 2026 MALABAR ATLAS</span>
+        <span class="mono">© 2026 MALABAR ATLAS · KERALA</span>
         <div class="footer-links">
           <button
             type="button"
@@ -85,7 +87,7 @@ const { title, description, currentPath = "/" } = Astro.props;
             COOKIE SETTINGS
           </button>
           <a href="/privacy" class="mono">PRIVACY POLICY</a>
-          <a href="/itinerary" class="mono">7-DAY CIRCUIT</a>
+          <a href="/itinerary" class="mono">FULL ITINERARY</a>
           <a
             href="https://www.keralatourism.org/"
             target="_blank"
@@ -118,13 +120,13 @@ const { title, description, currentPath = "/" } = Astro.props;
         const label = document.getElementById("theme-label");
 
         const syncThemeUI = () => {
-          const current = html.getAttribute("data-theme") === "parchment" ? "parchment" : "dusk";
+          const current = html.getAttribute("data-theme") === "kasavu" ? "kasavu" : "canopy";
           if (label) label.textContent = current.toUpperCase();
         };
         syncThemeUI();
 
         btn?.addEventListener("click", () => {
-          const next = html.getAttribute("data-theme") === "parchment" ? "dusk" : "parchment";
+          const next = html.getAttribute("data-theme") === "kasavu" ? "canopy" : "kasavu";
           html.setAttribute("data-theme", next);
           syncThemeUI();
 
@@ -139,7 +141,6 @@ const { title, description, currentPath = "/" } = Astro.props;
           } catch {}
         });
 
-        // Live Kerala IST clock (tabular-nums)
         const clockEl = document.getElementById("ist-clock");
         const heroClockEl = document.getElementById("hero-ist-clock");
         const updateClock = () => {
@@ -150,74 +151,14 @@ const { title, description, currentPath = "/" } = Astro.props;
             hour12: true
           }).format(new Date());
           if (clockEl) clockEl.textContent = `KERALA · ${formatted.toUpperCase()} IST`;
-          if (heroClockEl) heroClockEl.textContent = `Kochi · ${formatted.toUpperCase()} IST · Western Ghats → Arabian Sea`;
+          if (heroClockEl) heroClockEl.textContent = `Kochi · ${formatted.toUpperCase()} IST · Move cursor on water`;
         };
         updateClock();
         const timer = window.setInterval(updateClock, 30000);
 
-        // Footer minimal hand-drawn reeds & drifting kettuvallam silhouette
-        const fCanvas = document.getElementById("footer-reeds-canvas") as HTMLCanvasElement | null;
-        let fRaf = 0;
-        if (fCanvas) {
-          const ctx = fCanvas.getContext("2d");
-          const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          const drawFooter = (t: number) => {
-            if (!ctx) return;
-            const w = (fCanvas.width = fCanvas.clientWidth * Math.min(window.devicePixelRatio || 1, 2));
-            const h = (fCanvas.height = fCanvas.clientHeight * Math.min(window.devicePixelRatio || 1, 2));
-            ctx.clearRect(0, 0, w, h);
-            const isLight = html.getAttribute("data-theme") === "parchment";
-            const stroke = isLight ? "rgba(17,17,15,0.42)" : "rgba(242,238,229,0.42)";
-            const time = reduce ? 0 : t * 0.0012;
-
-            ctx.strokeStyle = stroke;
-            ctx.lineWidth = 1.1;
-
-            // Water horizon lines
-            for (let i = 0; i < 4; i++) {
-              const y = h * (0.64 + i * 0.09);
-              ctx.beginPath();
-              ctx.moveTo(w * 0.04, y);
-              ctx.lineTo(w * (0.28 + i * 0.04), y);
-              ctx.stroke();
-            }
-
-            // Drifting tiny boat
-            const bx = ((time * 12) % (w * 0.45)) + w * 0.08;
-            const by = h * 0.61 + Math.sin(time * 1.4) * 2;
-            ctx.beginPath();
-            ctx.moveTo(bx - 16, by);
-            ctx.lineTo(bx + 16, by);
-            ctx.lineTo(bx + 11, by + 6);
-            ctx.lineTo(bx - 11, by + 6);
-            ctx.closePath();
-            ctx.stroke();
-            ctx.beginPath();
-            ctx.arc(bx, by, 7, Math.PI, 0);
-            ctx.stroke();
-
-            // Swaying reeds on right
-            for (let r = 0; r < 24; r++) {
-              const rx = w * 0.62 + r * (w * 0.014);
-              const rh = h * (0.24 + ((r * 17) % 32) / 100);
-              const sway = Math.sin(time + r * 0.45) * 6;
-              ctx.beginPath();
-              ctx.moveTo(rx, h * 0.86);
-              ctx.quadraticCurveTo(rx + sway * 0.5, h * 0.86 - rh * 0.5, rx + sway, h * 0.86 - rh);
-              ctx.stroke();
-            }
-
-            if (!reduce) fRaf = requestAnimationFrame(drawFooter);
-          };
-          fRaf = requestAnimationFrame(drawFooter);
-        }
-
         document.addEventListener(
           "astro:before-swap",
-          () => {
-            window.clearInterval(timer);
-            if (fRaf) cancelAnimationFrame(fRaf);
-          },
+          () => window.clearInterval(timer),
           { once: true }
         );
       }
@@ -231,13 +172,13 @@ const { title, description, currentPath = "/" } = Astro.props;
         top: 0;
         z-index: 50;
         background: var(--glass);
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
         border-bottom: 1px solid var(--fg-14);
       }
 
       .topbar-inner {
-        height: 3.35rem;
+        height: 3.5rem;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -245,10 +186,20 @@ const { title, description, currentPath = "/" } = Astro.props;
       }
 
       .brand-wordmark {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
         text-decoration: none;
         color: var(--fg);
         font-weight: 500;
         letter-spacing: 0.16em;
+      }
+
+      .brand-gem {
+        width: 0.55rem;
+        height: 0.55rem;
+        border-radius: 999px;
+        background: var(--accent);
       }
 
       .topbar-right {
@@ -285,10 +236,10 @@ const { title, description, currentPath = "/" } = Astro.props;
         align-items: center;
         gap: 0.45rem;
         background: transparent;
-        border: 1px solid var(--fg-28);
-        border-radius: 2px;
+        border: 1px solid var(--fg-25);
+        border-radius: 999px;
         color: var(--fg);
-        padding: 0.3rem 0.65rem;
+        padding: 0.3rem 0.75rem;
         cursor: pointer;
         transition: border-color 0.2s var(--ease-craft);
       }
@@ -305,22 +256,11 @@ const { title, description, currentPath = "/" } = Astro.props;
       }
 
       .site-footer {
-        position: relative;
-        margin-top: 4rem;
         border-top: 1px solid var(--fg-14);
-        overflow: hidden;
-      }
-
-      #footer-reeds-canvas {
-        width: 100%;
-        height: 120px;
-        display: block;
-        pointer-events: none;
       }
 
       .footer-inner {
-        padding-block: 1.15rem 1.85rem;
-        border-top: 1px solid var(--fg-14);
+        padding-block: 2rem;
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between;
@@ -370,7 +310,7 @@ const { title, description, currentPath = "/" } = Astro.props;
 
       .cookie-policy-link {
         text-decoration: none;
-        border-bottom: 1px solid var(--fg-28);
+        border-bottom: 1px solid var(--fg-25);
       }
 
       .cookie-copy {
@@ -421,10 +361,10 @@ const { title, description, currentPath = "/" } = Astro.props;
 
       .ck-btn {
         background: transparent;
-        border: 1px solid var(--fg-28);
+        border: 1px solid var(--fg-25);
         color: var(--fg);
-        padding: 0.42rem 0.75rem;
-        border-radius: 2px;
+        padding: 0.44rem 0.8rem;
+        border-radius: 6px;
         font-family: var(--font-mono);
         font-size: 0.68rem;
         text-transform: uppercase;
@@ -434,15 +374,10 @@ const { title, description, currentPath = "/" } = Astro.props;
       }
 
       .ck-btn.primary {
-        background: var(--fg);
-        color: var(--bg);
-        border-color: var(--fg);
-      }
-
-      .ck-btn.primary:hover {
         background: var(--accent);
+        color: var(--c-emerald);
         border-color: var(--accent);
-        color: var(--c-dark);
+        font-weight: 500;
       }
 
       .ck-btn:hover {
