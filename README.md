@@ -11,3 +11,6 @@ An editorial travel guide to Kerala's five essential destinations (**Munnar**, *
 - `/` — Hero canvas, interactive `Index / Cards` hover-preview directory, full H2/H3 specs, and 5-day / 7-day circuit switcher
 - `/itinerary/` — Full 5-day and 7-day route planner & permit checklist
 - `/privacy/` — Privacy Policy & live interactive Cookie Ledger (`malabar_consent`, `malabar_theme`, `malabar_last_stop`, `malabar_visits`)
+## License
+
+MIT (c) 2026 Mohammad yaseen a - see [LICENSE](LICENSE).
